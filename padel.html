@@ -1,0 +1,182 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Norte Pádel Club · Propuesta de web</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1520;--navy2:#111f2e;--lima:#d7f24a;--crema:#f2efe6;--gris:#8b98a6;--linea:rgba(242,239,230,.14)}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--navy);color:var(--crema);font:400 15px/1.5 Poppins,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Anton,sans-serif;font-weight:400;text-transform:uppercase;margin:0;line-height:.92;letter-spacing:.01em}
+.cab{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;transition:background .3s}
+.cab.solida{background:rgba(11,21,32,.9);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--linea)}
+.logo{font:400 19px Anton;letter-spacing:.06em;display:flex;align-items:center;gap:8px}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--lima);box-shadow:0 0 12px var(--lima)}
+.pill{background:var(--lima);color:var(--navy);font-weight:700;font-size:13px;border-radius:999px;padding:9px 15px;border:0;text-decoration:none}
+/* cortina */
+.cortina{position:fixed;inset:0;z-index:60;background:#05090e;display:grid;place-items:center;will-change:transform}
+.cortina svg{width:210px;height:360px}
+.cortina .l{fill:none;stroke:var(--lima);stroke-width:2.5;stroke-dasharray:1;stroke-dashoffset:1}
+.cortina .tx{position:absolute;bottom:22%;left:0;right:0;text-align:center;font:400 30px Anton;letter-spacing:.14em}
+/* portada */
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;background:radial-gradient(120% 70% at 50% 110%,#16344a 0%,var(--navy) 60%)}
+.pista3d{position:absolute;left:50%;bottom:-40px;width:560px;height:520px;margin-left:-280px;transform:perspective(600px) rotateX(62deg);transform-origin:50% 100%}
+.pista3d rect,.pista3d line{fill:none;stroke:rgba(215,242,74,.35);stroke-width:3}
+.hin{position:relative;z-index:2;padding:110px 22px 0}
+.kick{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--lima);font-weight:600}
+.titulo{font-size:118px;margin-top:10px}
+.titulo span{display:inline-block}
+.titulo .v{color:var(--lima)}
+.hin p{color:#c3ccd5;max-width:290px;margin:16px 0 22px;font-size:15.5px}
+.acc{display:flex;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:14px 20px;font-weight:700;font-size:14.5px;text-decoration:none;border:0}
+.btn.l{background:var(--lima);color:var(--navy)}.btn.o{border:1.5px solid rgba(242,239,230,.4);color:var(--crema)}
+.bola{position:absolute;z-index:3;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4ff9c,var(--lima) 45%,#9bb51b);box-shadow:0 0 30px rgba(215,242,74,.5)}
+.bola:after{content:"";position:absolute;inset:3px;border-radius:50%;border:2px solid rgba(255,255,255,.75);border-left-color:transparent;border-bottom-color:transparent;transform:rotate(30deg)}
+.sombra{position:absolute;z-index:2;width:40px;height:10px;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(3px)}
+.cinta{position:absolute;left:0;right:0;bottom:0;z-index:4;background:var(--lima);color:var(--navy);white-space:nowrap;overflow:hidden;font:400 20px Anton;letter-spacing:.04em;padding:9px 0}
+.cinta div{display:inline-block;will-change:transform}
+.cinta span{margin:0 14px}
+/* fijado: cómo funciona */
+.como{position:relative;height:2100px;background:var(--crema);color:var(--navy)}
+.como .fijo{position:sticky;top:0;height:100vh;overflow:hidden;padding:84px 22px 0}
+.como h2{font-size:62px}
+.como h2 em{font-style:normal;color:#5d7a12}
+.cancha{position:absolute;left:50%;top:56%;width:200px;height:340px;margin:-170px 0 0 -100px;border-radius:6px;background:#2c6a8f;will-change:transform;box-shadow:0 30px 60px rgba(11,21,32,.35)}
+.cancha svg{width:100%;height:100%}
+.cancha .cl{stroke:#fff;stroke-width:2.2;fill:none}
+.marca{position:absolute;width:30px;height:30px;border-radius:50%;background:var(--lima);border:3px solid var(--navy);transform:translate(-50%,-50%) scale(0)}
+.paso{position:absolute;left:22px;right:22px;bottom:46px;opacity:0}
+.paso b{display:block;font:400 64px Anton;line-height:1;color:var(--navy);opacity:.14}
+.paso h3{font-size:30px;margin-top:-18px}
+.paso p{margin:6px 0 0;color:#4c5966;max-width:290px}
+.barra{position:absolute;left:22px;right:22px;top:250px;height:4px;background:rgba(11,21,32,.1);border-radius:4px}
+.barra i{display:block;height:100%;width:0;background:var(--navy);border-radius:4px}
+/* pistas horizontal */
+.pistas{position:relative;height:1700px;background:var(--navy)}
+.pistas .fijo{position:sticky;top:0;height:100vh;overflow:hidden;padding-top:86px}
+.pistas h2{font-size:58px;padding:0 22px}
+.pistas h2 em{font-style:normal;color:var(--lima)}
+.riel{display:flex;gap:14px;padding:26px 22px 0;will-change:transform}
+.ficha{flex:0 0 260px;height:400px;border-radius:24px;position:relative;overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:flex-end}
+.ficha .arte{position:absolute;inset:0}
+.ficha .arte svg{width:100%;height:100%}
+.ficha h3{position:relative;font-size:40px}
+.ficha p{position:relative;margin:4px 0 12px;font-size:13.5px;opacity:.85}
+.ficha .libres{position:relative;display:flex;gap:6px;flex-wrap:wrap}
+.ficha .libres span{background:rgba(11,21,32,.55);border:1px solid rgba(215,242,74,.6);color:var(--lima);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.f1{background:linear-gradient(160deg,#2c6a8f,#173b52)}.f2{background:linear-gradient(160deg,#4f7d3a,#203a1a)}.f3{background:linear-gradient(160deg,#8f4a2c,#3b1d12)}.f4{background:linear-gradient(160deg,#3a3f8f,#171a45)}
+.n{position:absolute;top:16px;right:18px;font:400 64px Anton;opacity:.25}
+/* reservas */
+.reserva{background:var(--navy2);padding:80px 18px 90px}
+.reserva h2{font-size:54px}.reserva h2 em{font-style:normal;color:var(--lima)}
+.reserva .sub{color:var(--gris);margin:10px 0 18px}
+.dias{display:flex;gap:6px;margin-bottom:14px}
+.dias button{flex:1;border:1px solid var(--linea);background:none;color:var(--crema);border-radius:12px;padding:8px 0;font:600 12px Poppins;line-height:1.2}
+.dias button b{display:block;font:400 20px Anton}
+.dias .on{background:var(--crema);color:var(--navy)}
+.cuad{display:grid;grid-template-columns:52px repeat(4,1fr);gap:6px;font-size:11.5px}
+.cuad .h{color:var(--gris);display:flex;align-items:center;font-weight:600}
+.cuad .c{color:var(--gris);text-align:center;font-weight:600;padding-bottom:2px}
+.celda{height:46px;border-radius:10px;border:1.5px solid rgba(215,242,74,.55);background:rgba(215,242,74,.06);color:var(--lima);font:600 11px Poppins;display:grid;place-items:center}
+.celda.x{border-color:transparent;background:rgba(242,239,230,.06);color:#56636f;text-decoration:line-through}
+.celda.on{background:var(--lima);color:var(--navy);box-shadow:0 0 22px rgba(215,242,74,.5)}
+.hoja{position:fixed;left:10px;right:10px;bottom:10px;z-index:45;background:var(--crema);color:var(--navy);border-radius:24px;padding:18px;transform:translateY(130%);box-shadow:0 -10px 40px rgba(0,0,0,.4)}
+.hoja small{color:#66727e;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:10.5px}
+.hoja h3{font-size:30px;margin:4px 0 8px}
+.hoja .fila{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;border-bottom:1px solid rgba(11,21,32,.08)}
+.hoja .go{margin-top:12px;width:100%;justify-content:center;background:var(--navy);color:var(--crema)}
+.hoja .ok{display:none;text-align:center;padding:8px 0}
+.hoja .ok i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 10px;border-radius:50%;background:#25d366;color:#fff;font-style:normal;font-size:28px}
+.hoja .ok h3{font-size:30px}
+.hoja .ok p{margin:4px 0 0;color:#4c5966;font-size:14px}
+/* cierre */
+.fin{background:var(--lima);color:var(--navy);padding:70px 22px;text-align:center}
+.fin h2{font-size:64px}
+.fin .btn{background:var(--navy);color:var(--lima);margin-top:18px}
+.pie{padding:26px 22px 90px;color:var(--gris);font-size:12.5px;text-align:center}
+.wa{position:fixed;right:14px;bottom:16px;z-index:44;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.wa svg{width:28px;height:28px;fill:#fff}
+</style></head><body>
+<div class="cortina" id="cortina"><svg viewBox="0 0 200 340"><rect class="l" x="10" y="10" width="180" height="320" pathLength="1"/><line class="l" x1="10" y1="170" x2="190" y2="170" pathLength="1"/><line class="l" x1="10" y1="80" x2="190" y2="80" pathLength="1"/><line class="l" x1="10" y1="260" x2="190" y2="260" pathLength="1"/><line class="l" x1="100" y1="80" x2="100" y2="260" pathLength="1"/></svg><div class="tx" id="ctx">NORTE PÁDEL</div></div>
+<header class="cab" id="cab"><div class="logo"><i></i>NORTE PÁDEL</div><a class="pill" href="#reserva">Reservar</a></header>
+<section class="hero" id="hero">
+ <svg class="pista3d" viewBox="0 0 560 520"><rect x="40" y="10" width="480" height="500"/><line x1="40" y1="260" x2="520" y2="260"/><line x1="40" y1="120" x2="520" y2="120"/><line x1="40" y1="400" x2="520" y2="400"/><line x1="280" y1="120" x2="280" y2="400"/></svg>
+ <div class="hin"><div class="kick">Club de pádel · Guadalajara</div>
+ <h1 class="titulo" id="titulo"><span>J</span><span>u</span><span>e</span><span>g</span><span>a</span><br><span class="v">m</span><span class="v">á</span><span class="v">s</span><span class="v">.</span></h1>
+ <p id="lead">4 pistas de cristal, iluminación LED y partidos para todos los niveles. Reserva en 10 segundos.</p>
+ <div class="acc" id="acc"><a class="btn l" href="#reserva">Reservar pista</a><a class="btn o" href="#">Clases</a></div></div>
+ <div class="sombra" id="sombra"></div><div class="bola" id="bola"></div>
+ <div class="cinta"><div id="cinta"></div></div>
+</section>
+<section class="como" id="como"><div class="fijo">
+ <div class="kick" style="color:#5d7a12">Así de fácil</div><h2>Reserva en<br><em>3 toques</em></h2><div class="barra"><i id="cbar"></i></div>
+ <div class="cancha" id="cancha"><svg viewBox="0 0 200 340"><rect class="cl" x="8" y="8" width="184" height="324"/><line class="cl" x1="8" y1="170" x2="192" y2="170" stroke-width="4"/><line class="cl" x1="8" y1="82" x2="192" y2="82"/><line class="cl" x1="8" y1="258" x2="192" y2="258"/><line class="cl" x1="100" y1="82" x2="100" y2="258"/></svg>
+  <i class="marca" id="mk1" style="left:30%;top:36%"></i><i class="marca" id="mk2" style="left:70%;top:36%"></i><i class="marca" id="mk3" style="left:30%;top:64%"></i><i class="marca" id="mk4" style="left:70%;top:64%"></i></div>
+ <div class="paso" id="p1"><b>01</b><h3>Elige día y hora</h3><p>Ves las pistas libres al momento, sin llamar.</p></div>
+ <div class="paso" id="p2"><b>02</b><h3>Paga desde el móvil</h3><p>Tarjeta o Bizum. Cada jugador paga su parte.</p></div>
+ <div class="paso" id="p3"><b>03</b><h3>¿Os falta uno?</h3><p>Te avisamos por WhatsApp a jugadores de tu nivel.</p></div>
+</div></section>
+<section class="pistas" id="pistas"><div class="fijo"><div class="kick" style="padding:0 22px">Nuestras pistas</div><h2>Cuatro pistas,<br><em>cero excusas</em></h2>
+ <div class="riel" id="riel">
+  <div class="ficha f1"><div class="arte"><svg viewBox="0 0 260 400"><g stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"><rect x="30" y="40" width="200" height="300"/><line x1="30" y1="190" x2="230" y2="190"/><line x1="130" y1="110" x2="130" y2="270"/><line x1="30" y1="110" x2="230" y2="110"/><line x1="30" y1="270" x2="230" y2="270"/></g></svg></div><span class="n">01</span><h3>Cristal central</h3><p>La pista de los torneos.</p><div class="libres"><span>18:30</span><span>20:00</span><span>21:30</span></div></div>
+  <div class="ficha f2"><div class="arte"><svg viewBox="0 0 260 400"><g stroke="rgba(255,255,255,.18)" stroke-width="2" fill="none"><circle cx="130" cy="200" r="120"/><circle cx="130" cy="200" r="70"/></g></svg></div><span class="n">02</span><h3>Panorámica</h3><p>Sin paredes de obra: todo cristal.</p><div class="libres"><span>17:00</span><span>21:30</span></div></div>
+  <div class="ficha f3"><div class="arte"><svg viewBox="0 0 260 400"><g stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none"><path d="M0 300 Q130 120 260 300"/><path d="M0 340 Q130 160 260 340"/></g></svg></div><span class="n">03</span><h3>Indoor</h3><p>Llueva o haga calor, se juega.</p><div class="libres"><span>18:30</span></div></div>
+  <div class="ficha f4"><div class="arte"><svg viewBox="0 0 260 400"><g stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none"><rect x="60" y="60" width="140" height="280" transform="rotate(12 130 200)"/></g></svg></div><span class="n">04</span><h3>Escuela</h3><p>Clases para todas las edades.</p><div class="libres"><span>17:00</span><span>18:30</span></div></div>
+ </div></div></section>
+<section class="reserva" id="reserva"><div class="kick">Online · 24 horas</div><h2>Reserva<br><em>tu pista</em></h2><p class="sub">Toca un hueco libre y es tuyo.</p>
+ <div class="dias" id="dias"></div><div class="cuad" id="cuad"></div></section>
+<section class="fin"><h2>¿Echamos<br>un partido?</h2><a class="btn" href="#reserva">Reservar ahora</a></section>
+<div class="pie">Norte Pádel Club · propuesta de web de SoyBrainMonkey</div>
+<div class="hoja" id="hoja"><div id="hojaF"><small>Tu reserva</small><h3 id="hT">Pista 2 · 18:30</h3>
+ <div class="fila"><span>Duración</span><b>90 min</b></div><div class="fila"><span>Jugadores</span><b>4</b></div><div class="fila"><span>Total</span><b>24 € · 6 € por cabeza</b></div>
+ <button class="btn go" id="go">Confirmar y pagar</button></div>
+ <div class="ok" id="hojaOk"><i>✓</i><h3>¡Pista reservada!</h3><p>Te hemos mandado la confirmación por WhatsApp.</p></div></div>
+<a class="wa" href="#" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var cl=function(x,a,b){return Math.max(a,Math.min(b,x))};
+var e=function(x){x=cl(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+var eo=function(x){x=cl(x,0,1);return 1-Math.pow(1-x,3)};
+var seg=function(t,a,b){return e((t-a)/(b-a))};
+var W="Reserva online ✦ 4 pistas de cristal ✦ Clases y escuela ✦ Ligas y americanas ✦ ";$("#cinta").innerHTML="<span>"+W+"</span><span>"+W+"</span>";
+/* reservas */
+var DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],d0=new Date();
+$("#dias").innerHTML=[0,1,2,3,4].map(function(i){var d=new Date(d0);d.setDate(d0.getDate()+i);return '<button class="'+(i===0?"on":"")+'">'+(i?DN[d.getDay()]:"Hoy")+"<b>"+d.getDate()+"</b></button>"}).join("");
+var H=["17:00","18:30","20:00","21:30"],busy={"17:00":[0,2],"18:30":[0],"20:00":[1,2,3],"21:30":[3]};
+var g='<span></span>'+[1,2,3,4].map(function(n){return '<span class="c">P'+n+"</span>"}).join("");
+H.forEach(function(h){g+='<span class="h">'+h+"</span>";[0,1,2,3].forEach(function(p){var x=busy[h].indexOf(p)>-1;g+='<button class="celda'+(x?" x":"")+'" data-h="'+h+'" data-p="'+(p+1)+'"'+(x?" disabled":"")+">"+(x?"Ocupada":"Libre")+"</button>"})});
+$("#cuad").innerHTML=g;
+var S={t:0,hoja:0,film:false};
+$("#cuad").addEventListener("click",function(ev){var b=ev.target.closest(".celda");if(!b||b.disabled)return;document.querySelectorAll(".celda.on").forEach(function(x){x.classList.remove("on")});b.classList.add("on");$("#hT").textContent="Pista "+b.dataset.p+" · "+b.dataset.h;if(!S.film)abre(1)});
+$("#go").addEventListener("click",function(){$("#hojaF").style.display="none";$("#hojaOk").style.display="block"});
+function abre(v){S.hoja=v;$("#hoja").style.transition="transform .45s cubic-bezier(.23,1,.32,1)";$("#hoja").style.transform="translateY("+(1-v)*130+"%)"}
+function top(el){return el.getBoundingClientRect().top+scrollY}
+function pinP(el){var t=top(el),h=el.offsetHeight-innerHeight;return cl((scrollY-t)/h,0,1)}
+function draw(){
+ var t=S.t,y=scrollY;
+ /* cortina */
+ var c=$("#cortina");document.querySelectorAll(".cortina .l").forEach(function(l,i){l.style.strokeDashoffset=1-seg(t,.1+i*.12,.8+i*.12)});
+ $("#ctx").style.opacity=seg(t,.7,1.1);c.style.transform="translateY("+(-100*seg(t,1.6,2.3))+"%)";c.style.display=t>2.35?"none":"grid";
+ /* titular letra a letra */
+ document.querySelectorAll("#titulo span").forEach(function(s,i){var p=eo((t-1.9-i*.07)/.45);s.style.opacity=p;s.style.transform="translateY("+(1-p)*60+"px) rotate("+(1-p)*8+"deg)"});
+ var pl=eo((t-2.6)/.5);$("#lead").style.opacity=pl;$("#lead").style.transform="translateY("+(1-pl)*16+"px)";
+ var pa=eo((t-2.8)/.5);$("#acc").style.opacity=pa;$("#acc").style.transform="translateY("+(1-pa)*16+"px)";
+ /* bola que bota */
+ var bt=(t*0.9)%1,bx=250-((t*36)%60),by=575-Math.abs(Math.sin(bt*Math.PI))*150,bs=1-Math.abs(Math.sin(bt*Math.PI))*.25;
+ var bo=$("#bola");bo.style.left=bx+"px";bo.style.top=(by-y*.35)+"px";bo.style.transform="rotate("+t*300+"deg)";bo.style.opacity=pa;
+ var so=$("#sombra");so.style.left=(bx-3)+"px";so.style.top=(610-y*.35)+"px";so.style.transform="scale("+bs+")";so.style.opacity=pa*.9;
+ $(".pista3d").style.transform="perspective(600px) rotateX("+(62-y*.02)+"deg) translateY("+(y*.25)+"px)";
+ $("#cinta").style.transform="translateX("+(-((t*40+y*.3)%( $("#cinta").scrollWidth/2)))+"px)";
+ $("#cab").classList.toggle("solida",y>40);
+ /* cómo funciona */
+ var p=pinP($("#como"));$("#cbar").style.width=(p*100)+"%";
+ var k=$("#cancha");k.style.transform="rotate("+(-30+30*e(p*1.6))+"deg) scale("+(.62+.22*e(p*1.6))+") translateY("+(-40*p)+"px)";
+ [1,2,3].forEach(function(i){var a=(i-1)/3,b=i/3,v=cl(Math.min((p-a)/.06,(b-p)/.06),0,1);if(i===3)v=cl((p-a)/.06,0,1);var el=$("#p"+i);el.style.opacity=v;el.style.transform="translateY("+(1-v)*20+"px)"});
+ [1,2,3,4].forEach(function(i){var v=eo((p-.62-i*.05)/.08);$("#mk"+i).style.transform="translate(-50%,-50%) scale("+v+")"});
+ /* pistas en horizontal */
+ var q=pinP($("#pistas")),r=$("#riel");r.style.transform="translateX("+(-q*(r.scrollWidth-innerWidth+22))+"px)";
+}
+window.SITE={film:function(){S.film=true;$("#cab").style.transition="none"},t:function(v){S.t=v;draw()},hoja:function(v){S.hoja=v;$("#hoja").style.transition="none";$("#hoja").style.transform="translateY("+(1-v)*130+"%)"},draw:draw};
+var t0=performance.now();function loop(n){if(!S.film){S.t=(n-t0)/1000;draw()}requestAnimationFrame(loop)}requestAnimationFrame(loop);
+addEventListener("scroll",function(){if(!S.film)draw()},{passive:true});
+})();
+</script></body></html>

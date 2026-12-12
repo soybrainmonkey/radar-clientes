@@ -32,7 +32,7 @@ a{color:inherit}
 .wrap{max-width:820px;margin:0 auto;padding:0 18px 70px}
 
 /* nav */
-.nav{position:sticky;top:0;z-index:40;background:rgba(11,11,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2);padding-top:env(safe-area-inset-top)}
+.nav{position:sticky;top:0;z-index:1500;background:rgba(11,11,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-2);padding-top:env(safe-area-inset-top)}
 .nav .in{max-width:820px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
 .logo{font-family:Anton,sans-serif;font-size:17px;letter-spacing:.02em;text-transform:uppercase;line-height:1;display:flex;align-items:baseline;gap:6px;white-space:nowrap}
 .logo em{font:400 22px "Alex Brush",cursive;color:var(--lime);text-transform:none;letter-spacing:0}
@@ -65,6 +65,16 @@ h1 .script{display:block;font:400 clamp(48px,13vw,92px)/1 "Alex Brush",cursive;c
 .search input{border:0;outline:0;background:none;width:100%;height:48px;color:var(--ink);font-weight:600;font-size:16px}
 .search input::placeholder{color:#8b877c;font-weight:500}
 .search .pill{height:48px;padding:0 18px}
+.mode{display:inline-flex;gap:4px;padding:4px;border-radius:13px;background:var(--s1);border:1px solid var(--line-2);margin-bottom:8px}
+.mode button{font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:9px;color:var(--paper-dim);transition:background-color 160ms ease,color 160ms ease}
+.mode button.on{background:var(--paper);color:var(--ink)}
+.found{display:flex;flex-direction:column;gap:7px}
+.found button{display:grid;grid-template-columns:30px 1fr auto;gap:10px;align-items:center;text-align:left;padding:11px 12px;border-radius:12px;background:var(--s1);border:1px solid var(--line-2);transition:border-color 160ms ease,transform 160ms var(--ease-out)}
+.found button:active{transform:scale(.98)}
+.found .fi{font-size:20px}
+.found b{display:block;font-size:14.5px}
+.found small{color:var(--paper-dim);font-size:12px}
+.found .add{font-size:12px;font-weight:700;color:var(--lime);white-space:nowrap}
 .saved{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .saved button{font-size:12px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--paper-dim);background:rgba(244,241,234,.03);transition:border-color 160ms ease,color 160ms ease}
 .saved button.on{border-color:var(--lime);color:var(--lime)}
@@ -207,7 +217,7 @@ footer{margin-top:44px;text-align:center;color:var(--muted);font-size:11.5px;lin
 footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);margin-bottom:6px}
 
 /* sheets */
-.ov{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 200ms ease}
+.ov{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity 200ms ease}
 .ov.show{opacity:1;pointer-events:auto}
 .sheet{width:100%;max-width:620px;max-height:90vh;overflow:auto;background:var(--ink-2);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom));transform:translateY(100%);transition:transform 320ms var(--ease-drawer)}
 .ov.show .sheet{transform:translateY(0)}
@@ -233,7 +243,10 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
 .prow input:focus{border-color:var(--lime)}
 .prow.h{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .prow.h div:not(:first-child){text-align:right}
-.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:90;transform:translate(-50%,16px);opacity:0;background:var(--lime);color:var(--ink);font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:90vw;text-align:center;transition:opacity 250ms ease,transform 400ms var(--ease-out);pointer-events:none}
+.frame{margin-top:6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;height:min(58vh,520px)}
+.frame iframe{width:100%;height:100%;border:0;display:block}
+.demo-sheet{max-height:94vh}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:2100;transform:translate(-50%,16px);opacity:0;background:var(--lime);color:var(--ink);font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:90vw;text-align:center;transition:opacity 250ms ease,transform 400ms var(--ease-out);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
@@ -252,8 +265,10 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
     <div class="kicker"><i></i>Radar de clientes 🐒</div>
     <h1>Caza clientes<span class="script">en tu ciudad</span></h1>
     <p class="lede">Escanea los negocios de cualquier pueblo o ciudad. Mira <b>quién no tiene web o la tiene rota</b>, qué le puedes ofrecer con IA y <b>cuánto te pagaría</b>.</p>
+    <div class="mode" id="mode" role="tablist"><button type="button" class="on" data-mode="city" role="tab" aria-selected="true">📍 Por ciudad</button><button type="button" data-mode="biz" role="tab" aria-selected="false">🏪 Por negocio</button></div>
     <form class="search" id="searchForm" autocomplete="off">
-      <label>📍<input id="cityInput" maxlength="80" placeholder="Pueblo o ciudad" enterkeyhint="search" aria-label="Ciudad"></label>
+      <label id="cityLbl">📍<input id="cityInput" maxlength="80" placeholder="Pueblo o ciudad" enterkeyhint="search" aria-label="Ciudad"></label>
+      <label id="bizLbl" hidden>🏪<input id="bizInput" maxlength="100" placeholder="Nombre del negocio y pueblo" enterkeyhint="search" aria-label="Nombre del negocio"></label>
       <button class="pill coral" id="scanBtn" type="submit">Escanear</button>
     </form>
     <div class="saved" id="saved"></div>
@@ -331,6 +346,31 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
   </form>
 </div></div>
 
+<!-- web demo -->
+<div class="ov" id="ovDemo"><div class="sheet demo-sheet" role="dialog" aria-modal="true">
+  <button class="x" data-close aria-label="Cerrar">✕</button>
+  <h3>Web de <em>muestra</em></h3>
+  <p id="demoFor"></p>
+  <div class="seg" id="demoStyle"><button data-s="0" class="on">Clara</button><button data-s="1">Oscura</button><button data-s="2">Atrevida</button></div>
+  <label class="field" style="margin-top:10px">Frase principal<input id="demoTag" maxlength="90"></label>
+  <div class="frame"><iframe id="demoFrame" title="Vista previa de la web"></iframe></div>
+  <div class="acts">
+    <button class="pill lime" id="demoCopy">🔗 Copiar enlace</button>
+    <a class="pill ghost" id="demoWA" target="_blank" rel="noopener">WhatsApp</a>
+    <button class="pill ghost full" id="demoDl">⬇ Descargar HTML</button>
+  </div>
+  <p class="mono" style="margin-top:10px">El enlace abre la web desde tu GitHub. Lleva un aviso arriba de que es una propuesta.</p>
+</div></div>
+
+<!-- resultados de búsqueda por negocio -->
+<div class="ov" id="ovFind"><div class="sheet" role="dialog" aria-modal="true">
+  <button class="x" data-close aria-label="Cerrar">✕</button>
+  <h3>Negocios <em>encontrados</em></h3>
+  <p id="findFor"></p>
+  <div class="found" id="found"></div>
+  <div class="acts"><button class="pill ghost full" id="findManual">＋ No está: añadirlo a mano</button><a class="pill ghost full" id="findGoogle" target="_blank" rel="noopener noreferrer">🔎 Buscarlo en Google</a></div>
+</div></div>
+
 <!-- tarifas -->
 <div class="ov" id="ovPrices"><div class="sheet" role="dialog" aria-modal="true">
   <button class="x" data-close aria-label="Cerrar">✕</button>
@@ -351,6 +391,399 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");
 const eur=n=>fmt(n)+" €";
 const clip=(s,n)=>String(s||"").slice(0,n);
+let city=null;
+/* ===== WEB DEMO POR SECTOR (v2, completa) ===== */
+const DEMO_BASE="https://soybrainmonkey.github.io/radar-clientes/";
+const FONTS={
+  serif:{h:"Playfair Display",b:"Inter",q:"family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;500;600;700"},
+  elegant:{h:"Cormorant Garamond",b:"Poppins",q:"family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600;700"},
+  clean:{h:"Manrope",b:"Manrope",q:"family=Manrope:wght@400;500;700;800"},
+  bold:{h:"Bebas Neue",b:"Inter",q:"family=Bebas+Neue&family=Inter:wght@400;500;600;700"},
+  sturdy:{h:"Oswald",b:"Inter",q:"family=Oswald:wght@500;700&family=Inter:wght@400;500;600;700"}
+};
+const BOOK={
+  reserva:{field:"¿Cuántos sois?",opts:["2 personas","3 personas","4 personas","5 personas","6 o más"],slots:["13:30","14:00","14:30","15:00","20:30","21:00","21:30","22:00"],slotLbl:"Hora",verb:"Reserva",closed:[]},
+  cita:{field:"¿Qué servicio?",slots:["09:30","10:00","10:30","11:00","11:30","12:00","16:30","17:00","17:30","18:00","18:30","19:00"],slotLbl:"Hora",verb:"Cita",closed:[0]},
+  pista:{field:"¿Qué quieres reservar?",slots:["09:00","10:30","12:00","17:00","18:30","20:00","21:30"],slotLbl:"Hora",verb:"Reserva",closed:[]},
+  hotel:{field:"¿Cuántas noches?",opts:["1 noche","2 noches","3 noches","4 noches","5 o más"],slots:["14:00","16:00","18:00","20:00"],slotLbl:"Hora de llegada",verb:"Reserva",closed:[]},
+  pedido:{field:"¿Qué quieres pedir?",slots:["10:00","11:00","12:00","13:00","17:30","18:30","19:30"],slotLbl:"Hora de recogida",verb:"Pedido",closed:[0]}
+};
+/* items: [nombre, descripción, precio, duración] · p: [principal, fondo claro, acento] */
+const DEMO={
+  rest:{f:"serif",p:["#7a2e1d","#f7efe3","#d9a441"],ico:"🍽️",tag:"Cocina casera, producto de aquí y mesa siempre lista",cta:"Reservar mesa",kind:"reserva",
+    sec:"Nuestra carta",about:"Cocina de siempre con producto de temporada. Ven a comer, a cenar o a celebrar: te guardamos la mesa.",
+    items:[["Para compartir","Croquetas caseras, ensaladilla y embutidos de la zona","desde 6 €",""],["Platos de cuchara","Guisos de la abuela que cambian cada día","desde 9 €",""],["Carnes a la brasa","Chuletón, secreto y cordero al punto","desde 16 €",""],["Pescado fresco","Según mercado, a la plancha o al horno","desde 15 €",""],["Menú del día","Primero, segundo, postre, pan y bebida","14,50 €",""],["Postres caseros","Tarta de queso, flan y torrijas","desde 4,50 €",""]],
+    feats:["Reserva tu mesa en 30 segundos, a cualquier hora","Carta digital con QR en la mesa","Pedidos para llevar por WhatsApp"],
+    faq:[["¿Hay que reservar?","Recomendamos reservar, sobre todo fines de semana. Puedes hacerlo aquí en un minuto."],["¿Tenéis opciones sin gluten o vegetarianas?","Sí, avísanos al reservar y te preparamos alternativas."],["¿Hacéis comida para llevar?","Sí, pídela por WhatsApp y te avisamos cuando esté lista."]]},
+  bar:{f:"serif",p:["#3e2a1e","#f4ece2","#c8813a"],ico:"☕",tag:"Tu sitio de siempre para el café, las tapas y el vermut",cta:"Reservar mesa",kind:"reserva",
+    sec:"Lo que más pedimos",about:"Desayunos, aperitivo y tapas en buen ambiente. Para grupos y celebraciones, mejor reservar.",
+    items:[["Desayunos","Tostadas, bollería y café de tueste natural","desde 2 €",""],["Tapas","Bravas, oreja, calamares y la tapa del día","desde 3 €",""],["Raciones","Para compartir entre amigos","desde 8 €",""],["Vermut","Con aperitivo de la casa","desde 2,50 €",""]],
+    feats:["Carta digital con QR","Reserva de mesa para grupos","Ofertas de la semana por WhatsApp"],
+    faq:[["¿Se puede reservar para grupos?","Claro, resérvalo aquí y te guardamos la zona."],["¿Ponéis partidos?","Sí, escríbenos por WhatsApp y te decimos qué se emite."],["¿Tenéis terraza?","Sí, en cuanto el tiempo acompaña."]]},
+  pelu:{f:"elegant",p:["#5b3b47","#f8f0ee","#c99a8b"],ico:"💇",tag:"Peluquería y estética con cita cuando tú quieras",cta:"Pedir cita",kind:"cita",
+    sec:"Servicios",about:"Un espacio tranquilo donde cuidarte. Te asesoramos para que salgas como quieres, sin esperas.",
+    items:[["Corte y peinado","Asesoramiento personalizado y acabado profesional","desde 15 €","45 min"],["Color","Tinte con productos que cuidan tu pelo","desde 35 €","90 min"],["Mechas y balayage","Técnicas actuales y naturales","desde 55 €","2 h"],["Tratamiento keratina","Pelo liso y brillante durante meses","desde 60 €","2 h"],["Manicura","Semipermanente con diseño","desde 18 €","45 min"],["Recogidos","Bodas, comuniones y eventos","desde 30 €","1 h"]],
+    feats:["Pide cita online 24/7","Recordatorio por WhatsApp el día antes","Cambia o anula tu cita en un clic"],
+    faq:[["¿Puedo cambiar mi cita?","Sí, desde el mensaje de confirmación o escribiéndonos por WhatsApp."],["¿Atendéis sin cita?","Si hay hueco, sí, pero con cita te aseguras de no esperar."],["¿Qué productos usáis?","Marcas profesionales que respetan el pelo y el cuero cabelludo."]]},
+  gym:{f:"bold",p:["#111111","#f2f2ee","#c7e62e"],ico:"🏋️",tag:"Entrena con nosotros, a tu ritmo y con ayuda",cta:"Reservar clase",kind:"cita",
+    sec:"Actividades",about:"Sala completa, clases dirigidas y entrenadores que te acompañan desde el primer día.",
+    items:[["Clase de prueba","Ven a conocernos sin compromiso","gratis","1 h"],["Funcional","Fuerza y cardio en grupo reducido","incluida","45 min"],["Pilates","Core, postura y movilidad","incluida","50 min"],["Ciclo indoor","Música y mucha energía","incluida","45 min"],["Entrenador personal","Plan a medida para tu objetivo","desde 25 €","1 h"]],
+    feats:["Reserva tu clase desde el móvil","Cuotas y avisos en la app de socios","Resuelve dudas al momento por WhatsApp"],
+    faq:[["¿Hay matrícula?","Pregúntanos por la promoción del mes."],["¿Puedo probar antes?","Sí, reserva tu clase de prueba gratis aquí."],["¿Qué horario tenéis?","Abrimos temprano y cerramos tarde para que encaje con tu día."]]},
+  padel:{f:"bold",p:["#0e2a47","#f2f5f8","#d7f24a"],ico:"🎾",tag:"Reserva tu pista en segundos y juega cuando quieras",cta:"Reservar pista",kind:"pista",
+    sec:"Pistas y clases",about:"Pistas cuidadas, buen ambiente y partidos para todos los niveles. Reserva, juega y repite.",
+    items:[["Pista 90 min","Cristal, césped de calidad e iluminación LED","desde 24 €","90 min"],["Pista 60 min","Para un partido rápido","desde 16 €","1 h"],["Clase particular","Con entrenador titulado","desde 25 €","1 h"],["Escuela de adultos","Grupos por niveles","desde 45 €/mes","—"],["Escuela infantil","Para que empiecen jugando","desde 35 €/mes","—"],["Americanas y ligas","Torneos cada mes","desde 10 €","—"]],
+    feats:["Reserva y paga tu pista desde el móvil","Te avisamos si falta gente para un partido","Ligas y torneos con inscripción online"],
+    faq:[["¿Puedo reservar sin ser socio?","Sí, cualquiera puede reservar pista aquí."],["¿Alquiláis palas?","Sí, y también vendemos bolas."],["¿Qué pasa si llueve?","Te devolvemos la reserva o la cambiamos de día."]]},
+  cross:{f:"bold",p:["#141414","#f1f0ec","#ff5a1f"],ico:"💪",tag:"Entrena en comunidad, con coaches que te corrigen cada repetición",cta:"Clase de prueba gratis",kind:"cita",
+    sec:"Clases",about:"Un box donde todos se conocen. Programación pensada para progresar sin lesionarte, sea cual sea tu nivel.",
+    items:[["Clase de prueba","Ven a conocernos, sin compromiso","gratis","1 h"],["CrossFit","WOD diario escalado a tu nivel","incluida","1 h"],["Halterofilia","Técnica de arrancada y dos tiempos","incluida","1 h"],["Hyrox","Preparación para competir","incluida","1 h"],["Open box","Entrena por tu cuenta","incluido","—"],["Entrenamiento personal","Plan solo para ti","desde 30 €","1 h"]],
+    feats:["Reserva tu clase y mira el WOD del día en la app","Clase de prueba en un mensaje de WhatsApp","Paga tu cuota sin papeleo"],
+    faq:[["¿Necesito estar en forma?","No: escalamos cada ejercicio a tu nivel."],["¿Cuánto cuesta?","Tenemos tarifas desde 2 días por semana; pregúntanos."],["¿Hay vestuarios?","Sí, con duchas."]]},
+  ases:{f:"clean",p:["#1f3a5f","#f3f6fa","#3d8bfd"],ico:"📊",tag:"Asesoría fiscal, laboral y contable que te lo pone fácil",cta:"Pedir consulta",kind:"cita",
+    sec:"Cómo te ayudamos",about:"Nos ocupamos del papeleo para que tú te ocupes de tu negocio. Trato cercano y respuestas claras.",
+    items:[["Primera consulta","Vemos tu caso y te decimos cómo ayudarte","gratis","30 min"],["Autónomos","Altas, IVA, IRPF y trimestrales","desde 45 €/mes","—"],["Empresas","Contabilidad, nóminas y cuentas anuales","a medida","—"],["Declaración de la renta","Rápida, revisada y sin sustos","desde 35 €","45 min"],["Herencias y trámites","Te acompañamos en todo el proceso","según caso","1 h"]],
+    feats:["Sube tus facturas desde el móvil","Consulta el estado de tus trámites online","Respuesta rápida por WhatsApp"],
+    faq:[["¿Trabajáis online?","Sí, puedes enviarnos todo por la web o WhatsApp."],["¿Cuánto cuesta?","Depende de tu caso; la primera consulta es gratis."],["¿Lleváis autónomos de cualquier sector?","Sí, de todo tipo."]]},
+  clin:{f:"clean",p:["#0f5f6b","#f1f8f8","#2bb3a3"],ico:"🦷",tag:"Cuidamos de tu sonrisa con cercanía y sin esperas",cta:"Pedir cita",kind:"cita",
+    sec:"Tratamientos",about:"Un equipo que te explica todo antes de empezar y te acompaña en cada paso.",
+    items:[["Primera visita","Revisión, diagnóstico y plan de tratamiento","gratis","30 min"],["Limpieza dental","Higiene profesional y pulido","desde 40 €","45 min"],["Blanqueamiento","Sonrisa más blanca y segura","desde 180 €","1 h"],["Ortodoncia invisible","Alineadores transparentes","según caso","—"],["Implantes","Con financiación a tu medida","según caso","—"]],
+    feats:["Pide cita online, también fuera de horario","Recordatorios automáticos de tus citas","Resuelve dudas por WhatsApp"],
+    faq:[["¿La primera visita es gratis?","Sí, revisamos tu caso sin compromiso."],["¿Financiáis los tratamientos?","Sí, con cuotas cómodas."],["¿Atendéis urgencias?","Escríbenos por WhatsApp y te buscamos hueco lo antes posible."]]},
+  vet:{f:"clean",p:["#2f5d3a","#f3f8f1","#e6a23c"],ico:"🐾",tag:"Tu veterinario de confianza, cerca de casa",cta:"Pedir cita",kind:"cita",
+    sec:"Servicios",about:"Tratamos a tu mascota como si fuera nuestra. Consultas, vacunas y cuidados con mucho cariño.",
+    items:[["Consulta general","Revisión completa de tu mascota","desde 30 €","30 min"],["Vacunas","Calendario completo y cartilla al día","desde 25 €","20 min"],["Desparasitación","Interna y externa","desde 15 €","15 min"],["Peluquería","Baño, corte y cuidado","desde 20 €","1 h"]],
+    feats:["Cita online en un minuto","Aviso cuando toca la vacuna","Dudas rápidas por WhatsApp"],
+    faq:[["¿Atendéis urgencias?","Llámanos o escríbenos y te indicamos qué hacer."],["¿Tratáis exóticos?","Consúltanos por WhatsApp."],["¿Hacéis visitas a domicilio?","Sí, con cita previa."]]},
+  inmo:{f:"clean",p:["#23443a","#f4f6f2","#c9a45c"],ico:"🏠",tag:"Encuentra tu casa o vende la tuya sin complicaciones",cta:"Pedir valoración",kind:"cita",
+    sec:"Qué hacemos",about:"Conocemos la zona calle a calle. Te ayudamos a comprar, vender o alquilar con tranquilidad.",
+    items:[["Valoración gratuita","Te decimos cuánto vale tu vivienda","gratis","45 min"],["Vender","Fotos profesionales y difusión en portales","a comisión","—"],["Comprar","Te buscamos lo que necesitas","—","—"],["Alquilar","Inquilinos verificados y contratos seguros","a medida","—"]],
+    feats:["Catálogo con filtros y fotos","Agenda tu visita online","Asistente que responde 24/7"],
+    faq:[["¿La valoración tiene coste?","No, es gratuita y sin compromiso."],["¿Cuánto se tarda en vender?","Depende de la vivienda; te damos una estimación realista."],["¿Gestionáis la hipoteca?","Te ponemos en contacto con expertos."]]},
+  taller:{f:"sturdy",p:["#1d1f22","#f2f1ee","#f08a24"],ico:"🔧",tag:"Mecánica de confianza, presupuesto claro y sin sorpresas",cta:"Pedir cita",kind:"cita",
+    sec:"Servicios",about:"Revisamos tu coche como si fuera el nuestro y te explicamos todo antes de tocar nada.",
+    items:[["Revisión completa","Aceite, filtros y puntos de seguridad","desde 79 €","2 h"],["Pre-ITV","Te lo dejamos listo para pasarla","desde 35 €","1 h"],["Neumáticos","Montaje, equilibrado y alineado","consúltanos","1 h"],["Frenos","Pastillas y discos","desde 90 €","2 h"],["Diagnosis","Detectamos averías electrónicas","desde 40 €","45 min"]],
+    feats:["Pide cita o presupuesto por WhatsApp","Aviso cuando tu coche está listo","Recordatorio de revisión e ITV"],
+    faq:[["¿Me dais presupuesto antes?","Siempre, y no tocamos nada sin tu permiso."],["¿Tenéis coche de sustitución?","Pregúntanos disponibilidad."],["¿Trabajáis con todas las marcas?","Sí."]]},
+  hotel:{f:"serif",p:["#4a3b2a","#f8f3ea","#b88a4a"],ico:"🛏️",tag:"Descanso y buen trato en un lugar con encanto",cta:"Reservar",kind:"hotel",
+    sec:"Habitaciones",about:"Habitaciones cómodas, desayunos caseros y la tranquilidad que buscas para tu escapada.",
+    items:[["Doble","Cama de matrimonio y baño privado","desde 65 €/noche",""],["Familiar","Espacio para toda la familia","desde 85 €/noche",""],["Suite","Con salón y vistas","desde 110 €/noche",""],["Escapada romántica","Con desayuno y detalle de bienvenida","desde 95 €/noche",""]],
+    feats:["Reserva directa al mejor precio","Asistente que contesta en varios idiomas","Check-in sin esperas"],
+    faq:[["¿Admitís mascotas?","Consúltanos por WhatsApp."],["¿El desayuno está incluido?","Depende de la tarifa; te lo indicamos al reservar."],["¿Hay aparcamiento?","Sí, gratuito para clientes."]]},
+  acad:{f:"clean",p:["#3a2f6b","#f5f3fb","#f2a65a"],ico:"🎓",tag:"Aprende con profes que se implican de verdad",cta:"Reservar prueba",kind:"cita",
+    sec:"Cursos",about:"Grupos reducidos, seguimiento personal y resultados que se notan.",
+    items:[["Prueba de nivel","Te orientamos sobre tu grupo","gratis","30 min"],["Idiomas","Inglés, francés y alemán por niveles","desde 50 €/mes","—"],["Refuerzo escolar","Primaria, ESO y Bachillerato","desde 45 €/mes","—"],["Exámenes oficiales","Preparación intensiva","consúltanos","—"]],
+    feats:["Matrícula y pago online","Avisos de clases por WhatsApp","Prueba de nivel gratis"],
+    faq:[["¿Cuántos alumnos por grupo?","Grupos reducidos para atender a cada uno."],["¿Puedo empezar a mitad de curso?","Sí."],["¿Hay clases online?","Sí, también."]]},
+  shop:{f:"elegant",p:["#2f3a4a","#f7f4ef","#d98f5c"],ico:"🛍️",tag:"Tu tienda de siempre, ahora también desde el móvil",cta:"Hacer un pedido",kind:"pedido",
+    sec:"Lo que encontrarás",about:"Producto cuidado y atención de tú a tú. Pide por WhatsApp y recoge cuando quieras.",
+    items:[["Novedades","Lo último que ha llegado","—",""],["Más vendidos","Lo que más gusta","—",""],["Regalos","Ideas para cada ocasión","—",""],["Encargos","Te lo conseguimos","—",""]],
+    feats:["Pide por WhatsApp y recoge en tienda","Catálogo siempre actualizado","Ofertas solo para clientes"],
+    faq:[["¿Hacéis envíos?","Consúltanos por WhatsApp."],["¿Se puede reservar un producto?","Sí, pídelo aquí y te lo guardamos."],["¿Tenéis tarjeta regalo?","Sí."]]},
+  otros:{f:"clean",p:["#26323f","#f4f5f7","#e07a5f"],ico:"📍",tag:"Profesionales cerca de ti, con trato de verdad",cta:"Pedir cita",kind:"cita",
+    sec:"Servicios",about:"Te escuchamos, te damos una solución clara y cumplimos lo que decimos.",
+    items:[["Primera consulta","Vemos lo que necesitas","gratis","30 min"],["Presupuesto","Rápido y sin compromiso","gratis","—"],["Servicio a medida","Adaptado a ti","según caso","—"]],
+    feats:["Contacto rápido por WhatsApp","Asistente que responde 24/7","Pide cita online"],
+    faq:[["¿Cómo os contacto?","Por WhatsApp, teléfono o pidiendo cita aquí."],["¿Dais presupuesto?","Sí, gratis y sin compromiso."],["¿Dónde estáis?","Mira el mapa más abajo."]]}
+};
+function sectorFor(name,cat){
+  const n=(name||"").toLowerCase();
+  if(cat==="clin"){
+    if(/fisio/.test(n))return Object.assign({},DEMO.clin,{ico:"💆",tag:"Fisioterapia para que vuelvas a moverte sin dolor",sec:"Tratamientos",about:"Valoramos tu caso y te proponemos un tratamiento a tu medida.",
+      items:[["Primera valoración","Exploración y plan de tratamiento","desde 30 €","45 min"],["Fisioterapia","Lesiones, contracturas y dolor de espalda","desde 35 €","50 min"],["Punción seca","Para puntos gatillo","desde 35 €","40 min"],["Masaje deportivo","Descarga muscular","desde 30 €","45 min"]]});
+    if(/est[eé]tic|l[aá]ser|belleza/.test(n))return Object.assign({},DEMO.clin,{ico:"✨",p:["#6b3a52","#faf3f5","#d4a0b5"],tag:"Estética avanzada con resultados naturales",
+      items:[["Diagnóstico facial","Analizamos tu piel","gratis","30 min"],["Higiene facial","Limpieza profunda","desde 40 €","1 h"],["Láser","Depilación con tecnología avanzada","desde 30 €","30 min"],["Corporales","Tratamientos reafirmantes","desde 45 €","1 h"]]});
+  }
+  return DEMO[cat]||DEMO.otros;
+}
+function b64e(o){const s=JSON.stringify(o);const bytes=new TextEncoder().encode(s);let bin="";bytes.forEach(x=>bin+=String.fromCharCode(x));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");}
+function b64d(t){t=t.replace(/-/g,"+").replace(/_/g,"/");while(t.length%4)t+="=";const bin=atob(t);const bytes=new Uint8Array([...bin].map(c=>c.charCodeAt(0)));return JSON.parse(new TextDecoder().decode(bytes));}
+function demoData(b,opts){
+  const o={n:clip(b.name,80),c:b.cat,p:clip(b.phone,24),a:clip(b.addr,100),ci:clip(String(city||"").replace(/\s*\(ejemplo\)/,""),50),h:clip(b.hours,80),s:opts&&opts.s||0,t:clip(opts&&opts.t,90)};
+  if(b.lat!=null){o.la=+b.lat.toFixed(5);o.lo=+b.lon.toFixed(5);}
+  return o;
+}
+function demoLink(d){return DEMO_BASE+"?demo="+b64e(d);}
+function hoursEs(h){
+  if(!h)return"";
+  const D={Mo:"Lun",Tu:"Mar",We:"Mié",Th:"Jue",Fr:"Vie",Sa:"Sáb",Su:"Dom",PH:"Festivos"};
+  return String(h).replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su|PH)\b/g,m=>D[m]).replace(/\boff\b/gi,"cerrado").replace(/;\s*/g," · ").replace(/,\s*/g,", ");
+}
+function buildDemo(d){
+  const e=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const S=sectorFor(d.n,d.c),F=FONTS[S.f],BK=BOOK[S.kind];
+  let [pri,bg,acc]=S.p,ink="#1b1b1b",surf="#ffffff",heroBg=pri,heroInk="#ffffff",muted="#6b6b6b",line="rgba(0,0,0,.08)";
+  if(d.s===1){bg="#121212";surf="#1c1c1c";ink="#f3f1ec";muted="#a8a8a8";heroBg="#0c0c0c";line="rgba(255,255,255,.1)";}
+  if(d.s===2){heroBg=acc;heroInk="#141414";}
+  const name=e(d.n||"Tu negocio"),cityT=e(d.ci||""),tag=e(d.t||S.tag);
+  const tel=String(d.p||"").replace(/[^\d+]/g,"");const wa=tel?(tel.startsWith("+")?tel.slice(1):(tel.length===9?"34"+tel:tel)):"";
+  const hasMap=d.la!=null&&d.lo!=null;
+  const maps=hasMap?`https://www.google.com/maps/search/?api=1&query=${d.la},${d.lo}`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((d.n||"")+" "+(d.ci||""))}`;
+  const bbox=hasMap?[d.lo-.004,d.la-.0025,d.lo+.004,d.la+.0025].join(","):"";
+  const hours=e(hoursEs(d.h)||"Lunes a sábado · consúltanos el horario");
+  const opts=BK.opts||S.items.map(i=>i[0]);
+  const botData=JSON.stringify({name:d.n||"",city:d.ci||"",hours:hoursEs(d.h),addr:d.a||"",cta:S.cta,items:S.items,tel:d.p||"",wa,opts,slots:BK.slots,closed:BK.closed,verb:BK.verb,field:BK.field}).replace(/</g,"\\u003c");
+  const nextSlot=BK.slots[Math.min(6,BK.slots.length-1)];
+  const isDark=d.s===1;
+  return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>${name} · Propuesta de web</title>
+<link href="https://fonts.googleapis.com/css2?${F.q}&display=swap" rel="stylesheet">
+<style>
+:root{--pri:${pri};--bg:${bg};--acc:${acc};--ink:${ink};--surf:${surf};--muted:${muted};--hero:${heroBg};--hink:${heroInk};--line:${line};--eo:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "${F.b}",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}h1,h2,h3{font-family:"${F.h}",serif;line-height:1.04;margin:0;${S.f==="bold"?"letter-spacing:.02em;font-weight:400;":""}}
+.pp{position:relative;z-index:31;background:#0b0b0a;color:#f4f1ea;font:500 11.5px/1.3 system-ui,sans-serif;text-align:center;padding:7px 12px}
+.pp b{color:#c7e62e}.pp a{color:#f0897e}
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px;max-width:1080px;margin:0 auto}
+.brand{font:700 19px "${F.h}",serif;display:flex;gap:9px;align-items:center;min-width:0}
+.brand span:last-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--pri);display:grid;place-items:center;font-size:17px;flex-shrink:0}
+.links{display:none;gap:22px;font-size:14.5px;font-weight:500}.links a{text-decoration:none;opacity:.8}
+@media(min-width:860px){.links{display:flex}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--acc);color:#141414;font-weight:700;border-radius:999px;padding:14px 22px;text-decoration:none;border:0;font-size:15px;cursor:pointer;transition:transform 160ms var(--eo),filter 160ms ease;font-family:inherit}
+.btn:active{transform:scale(.97)}.btn.o{background:transparent;border:1.5px solid currentColor;color:inherit}
+.btn.sm{padding:9px 16px;font-size:13.5px}.btn.wa{background:#25d366;color:#08311a}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+@media (hover:hover) and (pointer:fine){.btn:hover{filter:brightness(1.06)}}
+.hero{background:var(--hero);color:var(--hink);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-180px;top:-160px;background:radial-gradient(circle,color-mix(in srgb,var(--acc) 55%,transparent),transparent 70%);opacity:.55}
+.hero:after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;left:-200px;bottom:-220px;background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%)}
+.hin{max-width:1080px;margin:0 auto;padding:44px 20px 52px;position:relative;z-index:1;display:grid;gap:30px}
+@media(min-width:860px){.hin{grid-template-columns:1.1fr .9fr;align-items:center;padding:80px 20px}}
+.kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:999px}
+${d.s===2?".kick{background:rgba(0,0,0,.08)}":""}
+.hero h1{font-size:clamp(42px,11vw,80px);margin:16px 0 0;max-width:13ch}
+.hero p.lead{font-size:18px;opacity:.9;max-width:36ch;margin:14px 0 24px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:22px;font-size:13.5px;opacity:.9}
+.trust span{display:flex;align-items:center;gap:6px}
+.visual{position:relative;min-height:250px}
+.bigico{width:210px;height:210px;border-radius:44px;background:linear-gradient(145deg,rgba(255,255,255,.22),rgba(255,255,255,.04));border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:110px;transform:rotate(-6deg);margin-left:auto;margin-right:16px}
+.float{position:absolute;background:#fff;color:#141414;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.25);padding:13px 15px;font-size:13.5px}
+.float b{display:block;font-size:15px}
+.f1{left:0;top:30px;max-width:230px}.f2{left:18px;bottom:0}
+.f1 .mini{margin-top:9px;display:inline-block;background:var(--pri);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:12.5px;text-decoration:none}
+.dotg{display:inline-block;width:8px;height:8px;border-radius:50%;background:#25d366;margin-right:6px;box-shadow:0 0 0 4px rgba(37,211,102,.2)}
+.strip{background:var(--pri);color:#fff;overflow:hidden;white-space:nowrap;padding:12px 0;font-weight:600;font-size:14px}
+${isDark?".strip{background:#1b1b1b}":""}
+.strip .t{display:inline-block;animation:mq 26s linear infinite}
+.strip .t span{margin:0 18px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wrap{max-width:1080px;margin:0 auto;padding:60px 20px}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--pri);margin-bottom:10px}
+${isDark?".eyebrow{color:var(--acc)}":""}
+.wrap h2{font-size:clamp(32px,7.5vw,50px);margin-bottom:14px}
+.sub{color:var(--muted);max-width:52ch;margin:0 0 26px}
+.about{display:grid;gap:18px}@media(min-width:860px){.about{grid-template-columns:1fr 1fr;align-items:center}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--surf);border-radius:18px;padding:16px 12px;text-align:center;border:1px solid var(--line)}
+.stat b{display:block;font:800 26px "${F.h}",serif;color:var(--pri)}${isDark?".stat b{color:var(--acc)}":""}
+.stat span{font-size:12.5px;color:var(--muted)}
+.grid{display:grid;gap:12px}@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surf);border-radius:20px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.card h3{font-size:22px}.card p{margin:0;color:var(--muted);font-size:14.5px;flex:1}
+.cf{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:10px}
+.price{font-weight:700;color:var(--pri)}${isDark?".price{color:var(--acc)}":""}
+.dur{font-size:12.5px;color:var(--muted);margin-left:6px;font-weight:500}
+.pick{border:1.5px solid var(--pri);color:var(--pri);background:none;border-radius:999px;padding:7px 13px;font:700 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
+${isDark?".pick{border-color:var(--acc);color:var(--acc)}":""}
+.steps{display:grid;gap:10px}@media(min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{background:var(--surf);border-radius:20px;padding:18px;border:1px solid var(--line);display:flex;gap:14px;align-items:flex-start}
+.step .n{flex-shrink:0;width:38px;height:38px;border-radius:12px;background:var(--acc);color:#141414;display:grid;place-items:center;font-weight:800}
+.step b{display:block;margin-bottom:2px}.step span{color:var(--muted);font-size:14px}
+.book{background:var(--pri);color:#fff}${isDark?".book{background:#191919}":""}
+.book .eyebrow{color:var(--acc)}
+.bk{background:#fff;color:#141414;border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.25);max-width:620px}
+.bl{font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7a7a7a;margin:14px 0 8px;display:flex;justify-content:space-between}
+.bl:first-child{margin-top:0}.bl em{font-style:normal;color:${pri};text-transform:none;letter-spacing:0}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opt,.day,.slot{border:1.5px solid #e4e4e4;background:#fff;border-radius:12px;font:600 13.5px inherit;font-family:inherit;color:#222;cursor:pointer;transition:border-color 140ms ease,background-color 140ms ease,color 140ms ease,transform 140ms var(--eo)}
+.opt{padding:9px 13px}
+.opt:active,.day:active,.slot:active{transform:scale(.96)}
+.opt.on,.day.on,.slot.on{border-color:${pri};background:${pri};color:#fff}
+.days{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.days::-webkit-scrollbar{display:none}
+.day{flex-shrink:0;width:64px;padding:8px 0;text-align:center;line-height:1.15}
+.day small{display:block;font-size:11px;font-weight:600;opacity:.7;text-transform:uppercase}
+.day b{display:block;font-size:20px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.slot{padding:10px 0}
+.slot:disabled{opacity:.35;text-decoration:line-through;cursor:default;transform:none}
+.who{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.who input{height:48px;border-radius:12px;border:1.5px solid #e4e4e4;padding:0 12px;font:inherit;font-size:15px;min-width:0}
+.who input:focus{outline:0;border-color:${pri}}
+.sum{margin-top:14px;background:#f6f6f4;border-radius:14px;padding:12px 14px;font-size:14px;color:#444;min-height:46px}
+.sum b{color:#141414}
+#bGo{width:100%;margin-top:12px;background:${pri};color:#fff}
+.done .btn{width:100%}.done .btn.wa{background:#25d366;color:#08311a}.done .btn.o{background:transparent;color:#141414;border-color:#d5d5d5}
+.done{display:none;text-align:center;padding:8px 4px}
+.done .ok{width:64px;height:64px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:32px;margin:0 auto 12px}
+.done h3{font-size:26px;margin-bottom:6px}
+.done p{color:#555;margin:0 0 14px;font-size:14.5px}
+.done .btn{margin-top:8px}
+.note{font-size:12.5px;color:#888;margin-top:10px}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(min-width:860px){.gal{grid-template-columns:repeat(4,1fr)}}
+.tile{aspect-ratio:1;border-radius:20px;display:grid;place-items:center;font-size:48px;position:relative;overflow:hidden}
+.tile:nth-child(1){background:linear-gradient(135deg,var(--pri),color-mix(in srgb,var(--pri) 55%,#000))}
+.tile:nth-child(2){background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 60%,#fff))}
+.tile:nth-child(3){background:linear-gradient(135deg,color-mix(in srgb,var(--pri) 40%,#fff),var(--acc))}
+.tile:nth-child(4){background:linear-gradient(135deg,#222,var(--pri))}
+.tile small{position:absolute;left:10px;bottom:9px;font-size:11px;font-weight:600;color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:999px}
+.reviews{border:2px dashed color-mix(in srgb,var(--muted) 45%,transparent);border-radius:20px;padding:24px;text-align:center;color:var(--muted)}
+.reviews .st{font-size:22px;letter-spacing:3px;color:#f5b301;margin-bottom:6px}
+details{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:0 16px;margin-bottom:8px}
+summary{cursor:pointer;list-style:none;padding:15px 0;font-weight:600;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}summary:after{content:"+";font-size:20px;line-height:1;color:var(--pri)}
+details[open] summary:after{content:"–"}details p{margin:0 0 15px;color:var(--muted)}
+.info{display:grid;gap:12px}@media(min-width:860px){.info{grid-template-columns:1fr 1fr}}
+.map{width:100%;height:280px;border:0;border-radius:20px;background:var(--surf)}
+.cline{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:15px}
+.cta2{background:var(--hero);color:var(--hink);text-align:center}
+.cta2 h2{font-size:clamp(34px,8vw,54px)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 120px}
+.fabs{position:fixed;right:14px;bottom:16px;z-index:40;display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+.fab{width:58px;height:58px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.28);transition:transform 160ms var(--eo);text-decoration:none}
+.fab:active{transform:scale(.94)}
+.fab.w{background:#25d366}.fab.c{background:var(--acc);font-size:24px;width:52px;height:52px}
+.fab svg{width:30px;height:30px;fill:#fff}
+.chat{position:fixed;right:12px;bottom:150px;z-index:41;width:min(360px,calc(100vw - 24px));height:min(470px,62vh);background:#fff;color:#141414;border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.3);display:flex;flex-direction:column;overflow:hidden;opacity:0;transform:translateY(12px) scale(.97);transform-origin:bottom right;pointer-events:none;transition:opacity 200ms ease,transform 260ms var(--eo)}
+.chat.on{opacity:1;transform:none;pointer-events:auto}
+.ch{background:${pri};color:#fff;padding:13px 15px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.ch small{display:block;font-weight:400;opacity:.85;font-size:11.5px}
+.ch button{background:none;border:0;color:#fff;font-size:18px;cursor:pointer}
+.msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px;background:#f5f5f3}
+.m{max-width:86%;padding:9px 12px;border-radius:15px;font-size:14px;line-height:1.4;white-space:pre-line}
+.m.b{background:#fff;border:1px solid #ececec;align-self:flex-start;border-bottom-left-radius:4px}
+.m.u{background:${pri};color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.qs{display:flex;gap:6px;flex-wrap:wrap;padding:8px 10px;background:#f5f5f3}
+.qs button{border:1px solid #ddd;background:#fff;border-radius:999px;padding:6px 11px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.ci{display:flex;gap:6px;padding:10px;border-top:1px solid #eee}
+.ci input{flex:1;height:40px;border-radius:10px;border:1px solid #ddd;padding:0 10px;font:inherit;font-size:14px;min-width:0}
+.ci button{height:40px;border-radius:10px;border:0;background:var(--acc);padding:0 14px;font-weight:700;cursor:pointer;font-family:inherit}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 500ms ease,transform 600ms var(--eo)}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.chat,.rv{transition:none}.rv{opacity:1;transform:none}.strip .t{animation:none}html{scroll-behavior:auto}}
+</style></head><body>
+<div class="pp">✦ <b>Propuesta de web</b> para ${name} · demo hecha por <a href="https://soybrainmonkey.com" target="_blank" rel="noopener">SoyBrainMonkey</a></div>
+<header><nav class="nav"><div class="brand"><span class="logo">${S.ico}</span><span>${name}</span></div>
+<div class="links"><a href="#servicios">${e(S.sec)}</a><a href="#reservar">${e(S.cta)}</a><a href="#faq">Dudas</a><a href="#contacto">Contacto</a></div>
+<a class="btn sm" href="#reservar">${e(S.cta)}</a></nav></header>
+<section class="hero"><div class="hin">
+  <div><span class="kick">${S.ico} ${cityT||"Bienvenidos"}</span>
+  <h1>${name}</h1><p class="lead">${tag}</p>
+  <div class="row"><a class="btn" href="#reservar">${e(S.cta)}</a>${wa?`<a class="btn o" href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}</div>
+  <div class="trust"><span>⏱️ Reserva en 1 minuto</span><span>📲 Confirmación por WhatsApp</span><span>🌙 También fuera de horario</span></div></div>
+  <div class="visual" aria-hidden="true"><div class="bigico">${S.ico}</div>
+    <div class="float f1"><small style="color:#777">Próximo hueco libre</small><b>Mañana · ${nextSlot}</b><a class="mini" href="#reservar">${e(S.cta)} →</a></div>
+    <div class="float f2"><span class="dotg"></span>Respondemos en minutos</div></div>
+</div></section>
+<div class="strip" aria-hidden="true"><div class="t">${(()=>{const w=S.feats.concat([S.cta+" online","Atención por WhatsApp"]).map(x=>`<span>✦ ${e(x)}</span>`).join("");return w+w;})()}</div></div>
+<section class="wrap rv"><div class="about"><div><div class="eyebrow">Quiénes somos</div><h2>Bienvenidos a ${name}</h2><p class="sub" style="margin:0">${e(S.about)}</p></div>
+<div class="stats"><div class="stat"><b>24/7</b><span>reservas online</span></div><div class="stat"><b>1 toque</b><span>para escribirnos</span></div><div class="stat"><b>0</b><span>esperas al teléfono</span></div></div></div></section>
+<section class="wrap rv" id="servicios" style="padding-top:0"><div class="eyebrow">${e(S.sec)}</div><h2>Lo que hacemos por ti</h2><p class="sub">Elige lo que necesitas y resérvalo al momento.</p><div class="grid">
+${S.items.map((it,i)=>`<div class="card"><h3>${e(it[0])}</h3><p>${e(it[1])}</p><div class="cf"><span><span class="price">${e(it[2])}</span>${it[3]&&it[3]!=="—"?`<span class="dur">· ${e(it[3])}</span>`:""}</span><button class="pick" data-pick="${i}">${S.kind==="cita"||S.kind==="pedido"?"Reservar":"Ver"} →</button></div></div>`).join("")}
+</div><p style="font-size:12.5px;color:var(--muted);margin-top:12px">* Textos y precios de ejemplo: se ajustan con vosotros.</p></section>
+<section class="wrap rv" style="padding-top:0"><div class="eyebrow">Así de fácil</div><h2>Tu ${BK.verb.toLowerCase()} en 3 pasos</h2><div class="steps">
+<div class="step"><span class="n">1</span><div><b>Elige</b><span>${e(BK.field.replace(/[¿?]/g,""))} y el día que mejor te venga.</span></div></div>
+<div class="step"><span class="n">2</span><div><b>Escoge la hora</b><span>Ves los huecos libres en tiempo real.</span></div></div>
+<div class="step"><span class="n">3</span><div><b>Listo</b><span>Recibes la confirmación por WhatsApp.</span></div></div></div></section>
+<section class="book" id="reservar"><div class="wrap"><div class="eyebrow">Online · 24/7</div><h2 style="color:#fff">${e(S.cta)}</h2><p class="sub" style="color:rgba(255,255,255,.8)">Sin llamadas ni esperas. Elige y confirma.</p>
+<div class="bk" id="bk"><div id="bkForm">
+  <div class="bl">${e(BK.field)}</div><div class="opts" id="bOpts"></div>
+  <div class="bl">Día <em id="bMonth"></em></div><div class="days" id="bDays"></div>
+  <div class="bl">${e(BK.slotLbl)}</div><div class="slots" id="bSlots"></div>
+  <div class="bl">Tus datos</div><div class="who"><input id="bName" placeholder="Nombre" maxlength="40" autocomplete="name"><input id="bTel" type="tel" placeholder="Teléfono" maxlength="15" autocomplete="tel"></div>
+  <div class="sum" id="bSum">Elige ${e(BK.field.replace(/[¿?]/g,"").toLowerCase())}, día y hora.</div>
+  <button class="btn" id="bGo" disabled>Confirmar ${e(BK.verb.toLowerCase())}</button></div>
+  <div class="done" id="bDone"><div class="ok">✓</div><h3>¡${e(BK.verb)} solicitada!</h3><p id="bDoneTxt"></p>
+  ${wa?`<a class="btn wa" id="bWa" target="_blank" rel="noopener">💬 Confirmar por WhatsApp</a>`:""}<button class="btn o" id="bNew" style="color:#141414">Hacer otra</button>
+  <div class="note">Demo: en la web real entra directa en vuestra agenda y el cliente recibe recordatorio automático.</div></div>
+</div></div></section>
+<section class="wrap rv"><div class="eyebrow">Galería</div><h2>Así es ${name}</h2><div class="gal"><div class="tile">${S.ico}<small>Vuestra foto</small></div><div class="tile">✨<small>Vuestra foto</small></div><div class="tile">📸<small>Vuestra foto</small></div><div class="tile">${S.ico}<small>Vuestra foto</small></div></div></section>
+<section class="wrap rv" style="padding-top:0"><div class="eyebrow">Opiniones</div><h2>Lo que dicen de nosotros</h2><div class="reviews"><div class="st">★★★★★</div>Aquí aparecerán vuestras reseñas reales de Google, actualizadas solas.</div></section>
+<section class="wrap rv" id="faq" style="padding-top:0"><div class="eyebrow">Dudas</div><h2>Preguntas frecuentes</h2>
+${S.faq.map(q=>`<details><summary>${e(q[0])}</summary><p>${e(q[1])}</p></details>`).join("")}</section>
+<section class="wrap rv" id="contacto" style="padding-top:0"><div class="eyebrow">Contacto</div><h2>Dónde estamos</h2><div class="info">
+<div class="card"><h3>${S.ico} ${name}</h3>
+${d.a||cityT?`<p class="cline">📍 <span>${d.a?e(d.a)+", ":""}${cityT}</span></p>`:""}
+<p class="cline">🕒 <span>${hours}</span></p>${d.p?`<p class="cline">✆ <span>${e(d.p)}</span></p>`:""}
+<div class="row" style="margin-top:6px"><a class="btn sm" href="${maps}" target="_blank" rel="noopener">Cómo llegar</a>${tel?`<a class="btn sm o" href="tel:${e(tel)}">Llamar</a>`:""}</div></div>
+${hasMap?`<iframe class="map" loading="lazy" title="Mapa" src="https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${d.la},${d.lo}"></iframe>`:`<div class="card" style="display:grid;place-items:center;min-height:220px;font-size:70px">${S.ico}</div>`}
+</div></section>
+<section class="cta2"><div class="wrap"><h2>¿Te vemos pronto?</h2><p class="lead" style="opacity:.85;margin:12px auto 22px;max-width:32ch">${tag}</p><div class="row" style="justify-content:center"><a class="btn" href="#reservar">${e(S.cta)}</a>${wa?`<a class="btn o" href="https://wa.me/${e(wa)}" target="_blank" rel="noopener">💬 WhatsApp</a>`:""}</div></div></section>
+<footer>© ${new Date().getFullYear()} ${name}${cityT?" · "+cityT:""}<br>Propuesta de diseño: SoyBrainMonkey 🐒</footer>
+<div class="fabs"><button class="fab c" id="fab" aria-label="Abrir asistente">💬</button>
+${wa?`<a class="fab w" id="waFab" href="https://wa.me/${e(wa)}?text=${encodeURIComponent("¡Hola! Os escribo desde vuestra web 😊")}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg></a>`:""}</div>
+<div class="chat" id="chat" role="dialog" aria-label="Asistente"><div class="ch"><div>Asistente de ${name}<small>● En línea · responde al momento</small></div><button id="cx" aria-label="Cerrar">✕</button></div>
+<div class="msgs" id="msgs"></div><div class="qs" id="qs"></div><form class="ci" id="cf"><input id="cin" placeholder="Escribe tu pregunta…" maxlength="200" autocomplete="off"><button>Enviar</button></form></div>
+<script>
+(function(){
+var D=${botData};
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.08}):null;
+$$(".rv").forEach(function(el){if(io)io.observe(el);else el.classList.add("in")});
+/* reserva */
+var DN=["Dom","Lun","Mar","Mié","Jue","Vie","Sáb"],DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],MN=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+var B={o:null,d:null,t:null},days=[],now=new Date(),d0=new Date(now);d0.setHours(0,0,0,0);
+for(var i=0;days.length<10&&i<20;i++){var dd=new Date(d0);dd.setDate(d0.getDate()+i);if(D.closed.indexOf(dd.getDay())>-1)continue;days.push(dd)}
+function busy(d,t){return ((d.getDate()*37+parseInt(t,10)*11+parseInt(t.slice(3),10))%9)<3}
+function past(d,t){if(d.getTime()!==d0.getTime())return false;var h=parseInt(t,10),m=parseInt(t.slice(3),10);return h*60+m<=now.getHours()*60+now.getMinutes()+30}
+$("#bOpts").innerHTML=D.opts.map(function(o,i){return '<button type="button" class="opt" data-o="'+i+'">'+esc(o)+'</button>'}).join("");
+$("#bDays").innerHTML=days.map(function(d,i){return '<button type="button" class="day" data-d="'+i+'"><small>'+(i===0&&d.getTime()===d0.getTime()?"Hoy":DN[d.getDay()])+'</small><b>'+d.getDate()+'</b></button>'}).join("");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function slots(){if(B.d===null){$("#bSlots").innerHTML='<span style="grid-column:1/-1;color:#999;font-size:13.5px">Elige primero un día</span>';return}
+  var d=days[B.d];$("#bSlots").innerHTML=D.slots.map(function(t){var off=busy(d,t)||past(d,t);return '<button type="button" class="slot'+(B.t===t?" on":"")+'" data-t="'+t+'"'+(off?" disabled":"")+'>'+t+'</button>'}).join("")}
+function sum(){var ok=B.o!==null&&B.d!==null&&B.t;var nm=$("#bName").value.trim(),tl=$("#bTel").value.replace(/[^0-9+]/g,"");
+  if(ok){var d=days[B.d];$("#bSum").innerHTML="<b>"+esc(D.opts[B.o])+"</b> · "+DL[d.getDay()]+" "+d.getDate()+" de "+MN[d.getMonth()]+" a las <b>"+B.t+"</b>"}
+  $("#bGo").disabled=!(ok&&nm.length>1&&tl.length>=9)}
+function sel(cont,attr,val){$$(cont+" button").forEach(function(b){b.classList.toggle("on",b.getAttribute(attr)===String(val))})}
+$("#bOpts").addEventListener("click",function(ev){var b=ev.target.closest("[data-o]");if(!b)return;B.o=+b.getAttribute("data-o");sel("#bOpts","data-o",B.o);sum()});
+$("#bDays").addEventListener("click",function(ev){var b=ev.target.closest("[data-d]");if(!b)return;B.d=+b.getAttribute("data-d");B.t=null;sel("#bDays","data-d",B.d);$("#bMonth").textContent=MN[days[B.d].getMonth()];slots();sum()});
+$("#bSlots").addEventListener("click",function(ev){var b=ev.target.closest("[data-t]");if(!b||b.disabled)return;B.t=b.getAttribute("data-t");sel("#bSlots","data-t",B.t);sum()});
+$("#bName").addEventListener("input",sum);$("#bTel").addEventListener("input",sum);
+$("#bGo").addEventListener("click",function(){var d=days[B.d],nm=$("#bName").value.trim().slice(0,40);
+  var txt=esc(nm)+", te esperamos el "+DL[d.getDay()]+" "+d.getDate()+" de "+MN[d.getMonth()]+" a las "+B.t+" · "+esc(D.opts[B.o])+".";
+  $("#bDoneTxt").innerHTML=txt;
+  var w=$("#bWa");if(w)w.href="https://wa.me/"+D.wa+"?text="+encodeURIComponent("¡Hola! Soy "+nm+". He pedido "+D.verb.toLowerCase()+" desde la web: "+D.opts[B.o]+", "+DL[d.getDay()]+" "+d.getDate()+" de "+MN[d.getMonth()]+" a las "+B.t+". ¿Me la confirmáis? 😊");
+  $("#bkForm").style.display="none";$("#bDone").style.display="block"});
+$("#bNew").addEventListener("click",function(){B={o:null,d:null,t:null};sel("#bOpts","data-o","x");sel("#bDays","data-d","x");slots();$("#bSum").textContent="Elige, día y hora.";sum();$("#bDone").style.display="none";$("#bkForm").style.display="block"});
+$$("[data-pick]").forEach(function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-pick");if(i<D.opts.length&&D.opts[i]===D.items[i][0]){B.o=i;sel("#bOpts","data-o",i);sum()}$("#reservar").scrollIntoView({behavior:"smooth"})})});
+slots();
+/* asistente */
+var msgs=$("#msgs"),chat=$("#chat");
+function add(t,who){var m=document.createElement("div");m.className="m "+who;m.textContent=t;msgs.appendChild(m);msgs.scrollTop=msgs.scrollHeight}
+function answer(q){q=q.toLowerCase();
+  if(/hora|abr|cierr|abierto/.test(q))return D.hours?("🕒 Nuestro horario: "+D.hours+"."):"🕒 Abrimos de lunes a sábado. ¿Quieres que te confirme el horario por WhatsApp?";
+  if(/precio|cu[aá]nto|cuesta|tarifa|carta|men[uú]|servicio/.test(q))return D.items.slice(0,4).map(function(i){return "• "+i[0]+": "+i[2]}).join("\\n");
+  if(/d[oó]nde|direcci|llegar|ubica|aparca/.test(q))return "📍 "+(D.addr?D.addr+(D.city?", "+D.city:""):(D.city||"Mira el mapa en la web"))+". Pulsa «Cómo llegar» y te lleva el GPS.";
+  if(/reserv|cita|mesa|hueco|turno|pedido|plaza|clase/.test(q)){setTimeout(function(){$("#reservar").scrollIntoView({behavior:"smooth"})},900);return "📅 ¡Claro! Te abro la agenda: elige día y hora y queda apuntado. Te confirmamos por WhatsApp."}
+  if(/tel[eé]fono|llamar|whatsapp|contact/.test(q))return D.tel?("✆ Llámanos al "+D.tel+" o pulsa el botón verde de WhatsApp."):"Escríbenos por aquí y te contestamos enseguida.";
+  if(/hola|buenas|buenos/.test(q))return "¡Hola! 👋 ¿En qué te ayudo? Puedo darte horario, precios o "+D.cta.toLowerCase()+".";
+  if(/gracias/.test(q))return "¡A ti! Aquí estoy para lo que necesites 😊";
+  return "Te paso con el equipo y te responden enseguida. (En la versión real también contesto con la información del negocio.)"}
+function ask(q){add(q,"u");setTimeout(function(){add(answer(q),"b")},500)}
+["Horario","Precios","¿Dónde estáis?",D.cta].forEach(function(q){var b=document.createElement("button");b.type="button";b.textContent=q;b.onclick=function(){ask(q)};$("#qs").appendChild(b)});
+var greeted=false;
+$("#fab").onclick=function(){chat.classList.toggle("on");if(!greeted){greeted=true;add("¡Hola! Soy el asistente de "+D.name+" 👋\\n¿Te ayudo con el horario, los precios o a "+D.cta.toLowerCase()+"?","b")}};
+$("#cx").onclick=function(){chat.classList.remove("on")};
+$("#cf").addEventListener("submit",function(ev){ev.preventDefault();var v=$("#cin").value.trim().slice(0,200);if(!v)return;$("#cin").value="";ask(v)});
+})();
+<\/script></body></html>`;
+}
+
+/* modo demo: ?demo=... muestra solo la web de muestra */
+try{
+  const dq=new URLSearchParams(location.search).get("demo");
+  if(dq){
+    const r=b64d(dq.slice(0,4000)),num=v=>{v=parseFloat(v);return isFinite(v)?v:null;};
+    const d={n:clip(r.n,80),c:DEMO[r.c]?r.c:"otros",p:clip(r.p,24),a:clip(r.a,100),ci:clip(r.ci,50),h:clip(r.h,80),s:[0,1,2].includes(r.s)?r.s:0,t:clip(r.t,90),la:num(r.la),lo:num(r.lo)};
+    if(d.la==null||d.lo==null){d.la=null;d.lo=null;}
+    const html=buildDemo(d);document.documentElement.style.background="#fff";document.body.style.display="none";
+    setTimeout(()=>{document.open();document.write(html);document.close();},0);
+    return;
+  }
+}catch(e){}
 
 /* ===== catálogo ===== */
 const DEFAULT_SVC={
@@ -379,6 +812,11 @@ const DEFAULT_SVC={
   tienda:{n:"Tienda online",d:"Vende también fuera del horario",min:1200,max:3000,mes:30,tag:"Tienda"},
   catalogoWA:{n:"Catálogo y pedidos por WhatsApp",d:"Pedidos directos desde el móvil",min:300,max:700,mes:29,tag:"Pedidos"},
   chatIdiomas:{n:"Chatbot multilingüe (web + WhatsApp)",d:"Contesta a turistas en inglés, alemán, francés…",min:400,max:1000,mes:50,tag:"Idiomas"},
+  reservaPistas:{n:"Reserva de pistas online (SaaS)",d:"Reservan y pagan la pista desde el móvil, sin llamar",min:0,max:0,mes:59,tag:"Pistas"},
+  ligas:{n:"Torneos y ligas online",d:"Inscripciones, cuadros y resultados en la web",min:400,max:1200,mes:30,tag:"Ligas"},
+  completarPartidos:{n:"Bot de WhatsApp para completar partidos",d:"Avisa a jugadores de su nivel cuando falta gente",min:350,max:900,mes:45,tag:"WhatsApp IA"},
+  appWod:{n:"App de clases y WOD",d:"Reservan su clase, ven el entreno del día y pagan la cuota",min:1200,max:3000,mes:60,tag:"App"},
+  captacionProbar:{n:"Embudo de clase de prueba",d:"Landing + WhatsApp que convierte curiosos en socios",min:500,max:1200,mes:40,tag:"Captación"},
   contenido:{n:"Pack de reels para redes",d:"Vídeos editados para Instagram y TikTok",min:250,max:600,mes:0,tag:"Reels"}
 };
 const CATS={
@@ -386,6 +824,8 @@ const CATS={
   bar:{n:"Bares y cafés",i:"☕",t:"LOW",s:["carta","resenas","campanas","contenido"]},
   pelu:{n:"Peluquerías y estética",i:"💇",t:"MEDIUM",s:["citas","recordatorios","vozIA","campanas","contenido"]},
   gym:{n:"Gimnasios",i:"🏋️",t:"MEDIUM",s:["appSocios","agenteWA","campanas","contenido"]},
+  padel:{n:"Pádel y raqueta",i:"🎾",t:"HIGH",s:["reservaPistas","completarPartidos","ligas","campanas","contenido"]},
+  cross:{n:"CrossFit y boxes",i:"💪",t:"HIGH",s:["appWod","captacionProbar","agenteWA","campanas","contenido"]},
   ases:{n:"Asesorías",i:"📊",t:"MEDIUM",s:["portal","automDocs","agenteWA"]},
   clin:{n:"Clínicas",i:"🦷",t:"HIGH",s:["citas","recordatorios","vozIA","agenteWA"]},
   vet:{n:"Veterinarias",i:"🐾",t:"MEDIUM",s:["citas","recordatorios","agenteWA"]},
@@ -401,13 +841,13 @@ const ST={new:"Por contactar",contacted:"Contactado",interested:"Interesado",cli
 const TICK={HIGH:20,MEDIUM:12,LOW:6};
 const ZONES={
   pueblo:{n:"Pueblo o interior",i:"🌾",tip:"Aquí <b>casi nadie tiene web</b>: vende web sencilla, ficha de Google y WhatsApp.",
-    order:["rest","bar","pelu","taller","shop","clin","gym","vet","ases","acad","inmo","hotel","otros"],bonus:{rest:10,bar:8,pelu:8,taller:8,shop:5},
-    what:{rest:"Web + reservas + WhatsApp",bar:"Web + carta QR + reseñas",pelu:"Web + citas online",taller:"Web + presupuestos por WhatsApp",shop:"Web + catálogo por WhatsApp"}},
+    order:["rest","bar","pelu","taller","shop","padel","cross","clin","gym","vet","ases","acad","inmo","hotel","otros"],bonus:{rest:10,bar:8,pelu:8,taller:8,shop:5,padel:6,cross:5},
+    what:{padel:"Web + reserva de pistas online",cross:"Web + clase de prueba por WhatsApp",rest:"Web + reservas + WhatsApp",bar:"Web + carta QR + reseñas",pelu:"Web + citas online",taller:"Web + presupuestos por WhatsApp",shop:"Web + catálogo por WhatsApp"}},
   ciudad:{n:"Ciudad grande",i:"🏙️",tip:"La mayoría <b>ya tiene web</b>: vende chatbot, citas online y recordatorios.",
-    order:["clin","pelu","gym","vet","rest","inmo","ases","acad","taller","hotel","bar","shop","otros"],bonus:{clin:12,pelu:9,gym:6,vet:6,inmo:5},webBonus:15,
-    what:{clin:"Chatbot de citas + recordatorios",pelu:"Citas online + recordatorios",gym:"App de socios + WhatsApp IA",vet:"Citas + recordatorios de vacunas",rest:"Agente de reservas por WhatsApp",inmo:"Agente IA de captación"}},
+    order:["clin","padel","cross","pelu","gym","vet","rest","inmo","ases","acad","taller","hotel","bar","shop","otros"],bonus:{clin:12,padel:10,cross:9,pelu:9,gym:6,vet:6,inmo:5},webBonus:15,
+    what:{padel:"Reserva de pistas + bot para completar partidos",cross:"App de WOD + embudo de clase de prueba",clin:"Chatbot de citas + recordatorios",pelu:"Citas online + recordatorios",gym:"App de socios + WhatsApp IA",vet:"Citas + recordatorios de vacunas",rest:"Agente de reservas por WhatsApp",inmo:"Agente IA de captación"}},
   costa:{n:"Costa o turística",i:"🏖️",tip:"Muchos turistas escriben <b>en otros idiomas</b>: vende reservas y chatbot multilingüe.",
-    order:["rest","hotel","bar","pelu","clin","inmo","shop","gym","taller","ases","vet","acad","otros"],bonus:{rest:12,hotel:12,bar:8,inmo:5},
+    order:["rest","hotel","bar","padel","pelu","clin","inmo","shop","cross","gym","taller","ases","vet","acad","otros"],bonus:{rest:12,hotel:12,bar:8,inmo:5},
     what:{rest:"Reservas + chatbot en idiomas",hotel:"Reservas directas + chatbot en idiomas",bar:"Carta QR en idiomas + reseñas",pelu:"Citas online",clin:"Citas + chatbot",inmo:"Catálogo + leads de extranjeros"}}
 };
 
@@ -418,7 +858,7 @@ try{const raw=localStorage.getItem(LS)||localStorage.getItem("sbm_radar_v1");if(
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}};
 let SVC=JSON.parse(JSON.stringify(DEFAULT_SVC));
 if(store.prices)for(const k in store.prices)if(SVC[k])Object.assign(SVC[k],store.prices[k]);
-let city=null,list=[],isDemo=false,liveOK=!!store.live;
+let list=[],isDemo=false,liveOK=!!store.live;
 const ui={cat:"all",st:"all",sort:"score",phone:false,q:"",open:null,zone:"pueblo"};
 store.zones=store.zones||{};
 function pickZone(){ui.zone=(city&&store.zones[city])||(list.length>=600?"ciudad":"pueblo");}
@@ -429,7 +869,10 @@ function classifyTags(t){
   if(a==="restaurant"||a==="fast_food"||a==="food_court")return"rest";
   if(a==="cafe"||a==="bar"||a==="pub"||a==="ice_cream")return"bar";
   if(["hairdresser","beauty","massage","tattoo"].includes(s))return"pelu";
-  if(l==="fitness_centre"||l==="sports_centre"||a==="gym")return"gym";
+  const sp=String(t.sport||"").toLowerCase(),nm=String(t.name||"").toLowerCase();const dep=!!(l||sp||t.club||a==="gym");
+  if(/padel|pádel|tennis|squash|badminton|pickleball/.test(sp)||(dep&&/p[aá]del|tenis|squash|pickleball/.test(nm)))return"padel";
+  if(/crossfit|cross_training|functional/.test(sp)||(dep&&/cross ?fit|cross ?training|\bbox\b|hyrox|funcional/.test(nm)))return"cross";
+  if(l==="fitness_centre"||l==="sports_centre"||l==="pitch"||a==="gym")return"gym";
   if(a==="veterinary")return"vet";
   if(a==="dentist"||a==="clinic"||a==="doctors"||(h&&h!=="pharmacy"&&h!=="yes"))return"clin";
   if(o==="estate_agent"||s==="estate_agent")return"inmo";
@@ -443,7 +886,7 @@ function classifyTags(t){
 function classifyText(x){
   x=(x||"").toLowerCase();
   const R=[["rest",/restaur|asador|mes[oó]n|pizz|kebab|hamburg|sushi|comida|marisquer/],["bar",/\bbar\b|cafeter|caf[eé]|cervecer|pub|tapas|helader/],
-  ["pelu",/peluquer|barber|est[eé]tica|belleza|u[ñn]as|spa|masaj|tatu/],["gym",/gimnas|gym|fitness|crossfit|pilates|yoga/],["vet",/veterin/],
+  ["pelu",/peluquer|barber|est[eé]tica|belleza|u[ñn]as|spa|masaj|tatu/],["padel",/p[aá]del|tenis|squash|pickleball/],["cross",/cross ?fit|cross ?training|\bbox\b|hyrox|funcional/],["gym",/gimnas|gym|fitness|pilates|yoga/],["vet",/veterin/],
   ["clin",/cl[ií]nica|dental|dentist|m[eé]dic|fisio|podolog|psic[oó]log|[oó]ptica/],["inmo",/inmobil/],["ases",/asesor|gestor|abogad|notar|seguro|contab/],
   ["hotel",/hotel|hostal|alojamiento|casa rural|apartamento/],["acad",/academia|autoescuela|escuela|idioma|formaci/],
   ["taller",/taller|mec[aá]nic|neum[aá]tic|fontaner|electricist|carpinter|cerrajer|reforma/],["shop",/tienda|comercio|boutique|floristr|panader|carnicer|fruter|librer|zapater|ferreter|moda|joyer/]];
@@ -454,7 +897,7 @@ function mkBiz(o){
   const web=clip(o.web,200).trim();
   return{id:clip(o.id,60)||("m"+Math.random().toString(36).slice(2,9)),name:clip(o.name,100),cat:CATS[o.cat]?o.cat:"otros",
     phone:clip(o.phone,30).trim(),web,lat:isFinite(o.lat)&&o.lat!==null&&o.lat!==""?+o.lat:null,lon:isFinite(o.lon)&&o.lon!==null&&o.lon!==""?+o.lon:null,
-    addr:clip(o.addr,140),ws:WS[o.ws]?o.ws:(web?"unchecked":"none"),off:Array.isArray(o.off)?o.off:[],st:ST[o.st]?o.st:"new",note:clip(o.note,500)};
+    addr:clip(o.addr,140),hours:clip(o.hours,80),ws:WS[o.ws]?o.ws:(web?"unchecked":"none"),off:Array.isArray(o.off)?o.off:[],st:ST[o.st]?o.st:"new",note:clip(o.note,500)};
 }
 function centroid(g){
   if(!g)return[null,null];
@@ -465,7 +908,7 @@ function centroid(g){
 function fromTags(t,lat,lon,id){
   if(!t||!t.name)return null;
   return mkBiz({id:id?String(id):null,name:t.name,cat:classifyTags(t),phone:t.phone||t["contact:phone"]||t["contact:mobile"]||"",
-    web:t.website||t["contact:website"]||t.url||"",lat,lon,addr:[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(" ")});
+    web:t.website||t["contact:website"]||t.url||"",hours:t.opening_hours||"",lat,lon,addr:[t["addr:street"],t["addr:housenumber"]].filter(Boolean).join(" ")});
 }
 function parseCSV(text){
   const first=text.split(/\r?\n/)[0]||"";const d=first.split(";").length>first.split(",").length?";":",";
@@ -587,7 +1030,8 @@ function card(b){
     <textarea data-note maxlength="500" placeholder="Con quién hablaste, qué te dijo, cuándo volver a llamar…">${esc(b.note)}</textarea>
     <div class="acts">
       ${tel?`<a class="pill lime" href="tel:${esc(tel)}">✆ Llamar</a><a class="pill ghost" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(pitch(b))}" target="_blank" rel="noopener">WhatsApp</a>`:""}
-      <button class="pill ${tel?"ghost":"coral"} full" data-pitch>Copiar mensaje de presentación</button>
+      <button class="pill coral full" data-demo>🪄 Crear web de muestra</button>
+      <button class="pill ghost full" data-pitch>Copiar mensaje de presentación</button>
     </div>
     <div class="mono">${tel?"✆ "+esc(b.phone):"Sin teléfono en el mapa · búscalo en Google o Instagram"}</div>`:""}
   </div></article>`;
@@ -662,6 +1106,8 @@ function oql(sel,area){
   nwr["name"]["craft"](${area});
   nwr["name"]["office"~"^(accountant|lawyer|tax_advisor|estate_agent|insurance|consulting|notary)$"](${area});
   nwr["name"]["leisure"~"^(fitness_centre|sports_centre)$"](${area});
+  nwr["name"]["sport"~"padel|tennis|squash|crossfit|pickleball"](${area});
+  nwr["name"]["club"="sport"](${area});
   nwr["name"]["tourism"~"^(hotel|guest_house|hostel|apartment|motel)$"](${area});
   nwr["name"]["healthcare"](${area});
 );
@@ -710,6 +1156,54 @@ async function scan(n){
   }finally{busy=false;btn.disabled=false;btn.textContent="Escanear";}
 }
 function persist(){if(isDemo||!city)return;store.cities[city]={list,updated:Date.now()};store.current=city;save();}
+
+/* ===== búsqueda por nombre de negocio ===== */
+let mode="city",lastFind=0,findRes=[],findQ="";
+function setMode(m){
+  mode=m;document.querySelectorAll("#mode button").forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
+  $("#cityLbl").hidden=m!=="city";$("#bizLbl").hidden=m!=="biz";$("#scanBtn").textContent=m==="city"?"Escanear":"Buscar";
+  (m==="city"?$("#cityInput"):$("#bizInput")).focus();
+}
+function nomToBiz(r){
+  const x=r.extratags||{},a=r.address||{};const t={name:r.name||"",sport:x.sport||""};t[r.class||r.category]=r.type;
+  const name=r.name||(r.namedetails&&r.namedetails.name)||String(r.display_name||"").split(",")[0];
+  return mkBiz({id:(r.osm_type?r.osm_type+"/"+r.osm_id:null),name,cat:classifyTags(t),phone:x.phone||x["contact:phone"]||x["contact:mobile"]||"",web:x.website||x["contact:website"]||x.url||"",
+    hours:x.opening_hours||"",lat:+r.lat,lon:+r.lon,addr:[a.road,a.house_number].filter(Boolean).join(" ")});
+}
+const townOf=r=>{const a=r.address||{};return a.city||a.town||a.village||a.municipality||"";};
+async function findBiz(q){
+  const wait=3000-(Date.now()-lastFind);if(wait>0){toast("Espera un segundo…");return;}
+  lastFind=Date.now();findQ=q;const btn=$("#scanBtn");btn.disabled=true;btn.textContent="Buscando…";
+  try{
+    const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=es&addressdetails=1&extratags=1&namedetails=1&accept-language=es&q="+encodeURIComponent(q),{signal:tmo(15000)});
+    if(!r.ok)throw new Error("http");
+    const all=await r.json();
+    findRes=all.filter(x=>x.name&&!["boundary","place","highway","landuse","natural","waterway","railway"].includes(x.category||x.class));
+    $("#findFor").textContent=findRes.length?"Toca el que buscas para añadirlo a tu radar.":"No aparece en OpenStreetMap. Muchos negocios pequeños no están: añádelo a mano y te sirve igual.";
+    $("#found").innerHTML=findRes.map((x,i)=>{const b=nomToBiz(x);return `<button data-found="${i}"><span class="fi">${CATS[b.cat].i}</span><span><b>${esc(b.name)}</b><small>${esc(CATS[b.cat].n)} · ${esc([b.addr,townOf(x)].filter(Boolean).join(", ")||"sin dirección")}</small></span><span class="add">＋ Añadir</span></button>`;}).join("");
+    $("#findGoogle").href="https://www.google.com/search?q="+encodeURIComponent(q);
+    show("#ovFind");
+  }catch(e){
+    $("#findFor").textContent="Desde aquí no puedo buscar en internet (funciona desde tu web). Puedes añadirlo a mano.";
+    $("#found").innerHTML="";$("#findGoogle").href="https://www.google.com/search?q="+encodeURIComponent(q);show("#ovFind");
+  }finally{btn.disabled=false;btn.textContent="Buscar";}
+}
+function addFound(b,town){
+  const target=(town||(!isDemo&&city)||"Mis negocios").slice(0,80);
+  if(isDemo||city!==target){
+    const k=findKey(target);
+    if(k){city=k;list=store.cities[k].list.map(mkBiz);}else{city=target;list=[];}
+    isDemo=false;pickZone();
+  }
+  const dup=list.find(x=>x.id===b.id||(x.name.toLowerCase()===b.name.toLowerCase()&&Math.abs((x.lat||0)-(b.lat||0))<.0005));
+  const it=dup||b;if(!dup)list.push(b);
+  ui.cat="all";ui.st="all";ui.q="";$("#q").value="";ui.open=it.id;persist();renderAll();
+  toast(dup?"Ya estaba en tu radar":"Añadido a "+city);
+  setTimeout(()=>{const n=document.getElementById("c_"+it.id);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});n.classList.add("flash");setTimeout(()=>n.classList.remove("flash"),1400);}},80);
+}
+$("#mode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b)setMode(b.dataset.mode);});
+$("#found").addEventListener("click",e=>{const b=e.target.closest("[data-found]");if(!b)return;const r=findRes[+b.dataset.found];if(!r)return;hide("#ovFind");addFound(nomToBiz(r),townOf(r));});
+$("#findManual").addEventListener("click",()=>{hide("#ovFind");$("#btnAdd").click();const f=$("#addForm");f.elements.name.value=findQ.slice(0,80);});
 
 /* ===== importar archivo ===== */
 let pendingCity=null;
@@ -762,6 +1256,35 @@ function renderPrices(){
     return `<div class="prow"><div>${esc(k==="webRehacer"?"Web nueva (rehacer)":s.n)}</div>${["min","max","mes"].map(f=>`<input inputmode="numeric" maxlength="6" data-p="${k}" data-f="${f}" value="${s[f]}" aria-label="${f}">`).join("")}</div>`;}).join("");
 }
 
+/* ===== web de muestra ===== */
+let demoBiz=null,demoOpts={s:0,t:""};
+function demoRefresh(){
+  const d=demoData(demoBiz,demoOpts);
+  $("#demoFrame").srcdoc=buildDemo(d);
+  const link=demoLink(d);
+  const tel=demoBiz.phone.replace(/[^\d+]/g,"");const wa=tel?(tel.startsWith("+")?tel.slice(1):(tel.length===9?"34"+tel:tel)):"";
+  const txt=`¡Hola, ${demoBiz.name}! 👋 Soy de SoyBrainMonkey. Os he preparado gratis una propuesta de cómo podría ser vuestra web, con reservas y asistente por WhatsApp: ${link} ¿Os la enseño y la ajustamos a vuestro gusto?`;
+  const a=$("#demoWA");a.hidden=!wa;a.href="https://wa.me/"+wa+"?text="+encodeURIComponent(txt);
+  $("#demoCopy").dataset.link=link;
+}
+function openDemo(b){
+  demoBiz=b;demoOpts={s:0,t:sectorFor(b.name,b.cat).tag};
+  $("#demoFor").textContent="Para "+b.name+" · plantilla de "+CATS[b.cat].n.toLowerCase()+". Cambia el estilo o la frase y mándasela.";
+  $("#demoTag").value=demoOpts.t;
+  document.querySelectorAll("#demoStyle button").forEach(x=>x.classList.toggle("on",x.dataset.s==="0"));
+  demoRefresh();show("#ovDemo");
+}
+async function saveFile(fn,data,type){
+  if(downloads){try{await downloads.save({filename:fn,data});return true;}catch(e){}}
+  if(!window.claude){try{const u=URL.createObjectURL(new Blob([data],{type}));const a=document.createElement("a");a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);return true;}catch(e){}}
+  return false;
+}
+$("#demoStyle").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(!b)return;demoOpts.s=+b.dataset.s;document.querySelectorAll("#demoStyle button").forEach(x=>x.classList.toggle("on",x===b));demoRefresh();});
+let dtT;$("#demoTag").addEventListener("input",e=>{demoOpts.t=e.target.value.slice(0,90);clearTimeout(dtT);dtT=setTimeout(demoRefresh,350);});
+$("#demoCopy").addEventListener("click",async e=>{try{await navigator.clipboard.writeText(e.currentTarget.dataset.link);toast("Enlace copiado 🔗");}catch(err){toast("No se pudo copiar");}});
+$("#demoDl").addEventListener("click",async()=>{const d=demoData(demoBiz,demoOpts);const fn="web-"+demoBiz.name.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+".html";
+  if(!(await saveFile(fn,buildDemo(d),"text/html;charset=utf-8")))toast("No se pudo descargar");});
+
 /* ===== utilidades ===== */
 function show(s){$(s).classList.add("show");}
 function hide(s){$(s).classList.remove("show");}
@@ -771,7 +1294,9 @@ const words="Sin web ✦ Web rota ✦ Reservas online ✦ WhatsApp con IA ✦ Ci
 $("#track").innerHTML=`<span>${words}</span><span>${words}</span>`;
 
 /* ===== eventos ===== */
-$("#searchForm").addEventListener("submit",e=>{e.preventDefault();const n=$("#cityInput").value.replace(/[<>"]/g,"").trim().slice(0,80);if(n.length<2){$("#cityInput").focus();toast("Escribe un pueblo o ciudad");return;}$("#cityInput").blur();scan(n);});
+$("#searchForm").addEventListener("submit",e=>{e.preventDefault();
+  if(mode==="biz"){const q=$("#bizInput").value.replace(/[<>"]/g,"").trim().slice(0,100);if(q.length<2){$("#bizInput").focus();toast("Escribe el nombre del negocio");return;}$("#bizInput").blur();findBiz(q);return;}
+  const n=$("#cityInput").value.replace(/[<>"]/g,"").trim().slice(0,80);if(n.length<2){$("#cityInput").focus();toast("Escribe un pueblo o ciudad");return;}$("#cityInput").blur();scan(n);});
 $("#saved").addEventListener("click",e=>{const b=e.target.closest("[data-city]");if(!b)return;$("#cityInput").value=b.dataset.city;loadSaved(b.dataset.city);});
 $("#demoGo").addEventListener("click",()=>{$("#cityInput").focus();window.scrollTo({top:0,behavior:"smooth"});});
 $("#useDemo").addEventListener("click",()=>{city="Guadalajara (ejemplo)";list=demo();isDemo=true;ui.cat="all";ui.st="all";ui.open=null;hide("#ovImport");renderAll();});
@@ -799,6 +1324,7 @@ $("#list").addEventListener("click",async e=>{
   const st=e.target.closest(".seg.pipe [data-st]");if(st){b.st=st.dataset.st;persist();renderKPIs();renderCats();renderList();return;}
   const w=e.target.closest("[data-ws]");if(w){b.ws=w.dataset.ws;b.off=[];persist();renderKPIs();renderList();return;}
   const s=e.target.closest("[data-svc]");if(s){const id=s.dataset.svc;b.off=b.off.includes(id)?b.off.filter(x=>x!==id):b.off.concat(id);persist();renderKPIs();renderList();return;}
+  if(e.target.closest("[data-demo]")){openDemo(b);return;}
   if(e.target.closest("[data-pitch]")){try{await navigator.clipboard.writeText(pitch(b));toast("Mensaje copiado ✍️");}catch(err){toast("No se pudo copiar");}}
 });
 let noteT;
