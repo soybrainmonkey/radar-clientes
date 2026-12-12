@@ -129,6 +129,13 @@ h2 em{font:400 .9em "Alex Brush",cursive;color:var(--lime);text-transform:none}
 .tkd.HIGH{background:var(--lime)} .tkd.MEDIUM{background:var(--tan)} .tkd.LOW{background:var(--muted)}
 .chip.on .tkd{background:var(--ink)}
 
+.buscar{display:flex;align-items:center;gap:9px;margin-top:12px;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--s1);padding:0 13px;transition:border-color 160ms ease}
+.buscar:focus-within{border-color:var(--lime)}
+.buscar input{flex:1;border:0;outline:0;background:none;font-size:15px;height:100%;min-width:0}
+.lblw{font:600 10.5px Poppins;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 0}
+.wfil{margin-top:6px}
+.wfil .chip.on{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.wfil .chip.on b{color:var(--ink)}
 .tabs{display:flex;gap:4px;margin-top:10px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid var(--line-2)}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex-shrink:0;font-size:12.5px;font-weight:600;color:var(--muted);padding:9px 10px;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color 160ms ease,border-color 160ms ease}
@@ -265,7 +272,7 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
     <div class="kicker"><i></i>Radar de clientes 🐒</div>
     <h1>Caza clientes<span class="script">en tu ciudad</span></h1>
     <p class="lede">Escanea los negocios de cualquier pueblo o ciudad. Mira <b>quién no tiene web o la tiene rota</b>, qué le puedes ofrecer con IA y <b>cuánto te pagaría</b>.</p>
-    <div class="mode" id="mode" role="tablist"><button type="button" class="on" data-mode="city" role="tab" aria-selected="true">📍 Por ciudad</button><button type="button" data-mode="biz" role="tab" aria-selected="false">🏪 Por negocio</button></div>
+    <div class="mode" id="mode" role="tablist"><button type="button" class="on" data-mode="city" role="tab" aria-selected="true">📍 Por ciudad</button><button type="button" data-mode="biz" role="tab" aria-selected="false">🏪 Por nombre de negocio</button></div>
     <form class="search" id="searchForm" autocomplete="off">
       <label id="cityLbl">📍<input id="cityInput" maxlength="80" placeholder="Pueblo o ciudad" enterkeyhint="search" aria-label="Ciudad"></label>
       <label id="bizLbl" hidden>🏪<input id="bizInput" maxlength="100" placeholder="Nombre del negocio y pueblo" enterkeyhint="search" aria-label="Nombre del negocio"></label>
@@ -294,6 +301,9 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
     <div class="plan" id="plan" hidden></div>
     <div class="scroller" id="cats"></div>
     <div class="tabs" id="tabs"></div>
+    <label class="buscar"><span>🔎</span><input id="q" type="search" maxlength="60" placeholder="Buscar por nombre en tu lista…" aria-label="Buscar por nombre"></label>
+    <div class="lblw">¿Tiene web?</div>
+    <div class="scroller wfil" id="wfil"></div>
     <div class="bar">
       <select class="sel" id="sort" aria-label="Ordenar">
         <option value="score">Mejor oportunidad</option>
@@ -301,7 +311,6 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
         <option value="az">A–Z</option>
       </select>
       <button class="tog" id="tPhone"><span class="sw"></span>Con teléfono</button>
-      <input class="find" id="q" type="search" maxlength="60" placeholder="Buscar negocio…">
       <button class="pill ghost sm" id="btnExport">⬇ Excel</button>
     </div>
     <div class="list" id="list"></div>
@@ -859,7 +868,8 @@ const save=()=>{try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){}};
 let SVC=JSON.parse(JSON.stringify(DEFAULT_SVC));
 if(store.prices)for(const k in store.prices)if(SVC[k])Object.assign(SVC[k],store.prices[k]);
 let list=[],isDemo=false,liveOK=!!store.live;
-const ui={cat:"all",st:"all",sort:"score",phone:false,q:"",open:null,zone:"pueblo"};
+const ui={cat:"all",st:"all",sort:"score",phone:false,q:"",open:null,zone:"pueblo",web:"all"};
+const WF=[["all","Todas"],["sin","Sin web o rota",b=>b.ws==="none"||b.ws==="broken"],["none","No tiene",b=>b.ws==="none"],["broken","No carga",b=>b.ws==="broken"],["bad","Anticuada",b=>b.ws==="bad"],["unchecked","Por revisar",b=>b.ws==="unchecked"],["con","Con web",b=>b.ws!=="none"&&b.ws!=="broken"]];
 store.zones=store.zones||{};
 function pickZone(){ui.zone=(city&&store.zones[city])||(list.length>=600?"ciudad":"pueblo");}
 
@@ -979,7 +989,8 @@ function filtered(){
   if(ui.cat!=="all")L=L.filter(b=>b.cat===ui.cat);
   if(ui.st!=="all")L=L.filter(b=>b.st===ui.st);
   if(ui.phone)L=L.filter(b=>b.phone);
-  if(ui.q){const q=ui.q.toLowerCase();L=L.filter(b=>b.name.toLowerCase().includes(q));}
+  if(ui.web!=="all"){const f=WF.find(x=>x[0]===ui.web);if(f)L=L.filter(f[2]);}
+  if(ui.q){const nz=x=>String(x||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");const q=nz(ui.q);L=L.filter(b=>nz(b.name).includes(q)||nz(b.addr).includes(q));}
   const S={score:(a,b)=>b._s-a._s||b._v.mid-a._v.mid,money:(a,b)=>b._v.mid-a._v.mid,az:(a,b)=>a.name.localeCompare(b.name,"es")};
   return L.sort(S[ui.sort]);
 }
@@ -990,7 +1001,11 @@ function renderKPIs(){
   const k=[["",list.length,"negocios escaneados"],["c",sinWeb,"sin web o rota"],["l",eur(pot),"potencial en proyectos"],["t",fmt(mes)+" €","al mes si cierras todo"]];
   $("#kpis").innerHTML=k.map(x=>`<div class="kpi ${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></div>`).join("");
 }
-function renderCats(){
+function renderWeb(){
+  const base=list.filter(b=>(ui.cat==="all"||b.cat===ui.cat));
+  $("#wfil").innerHTML=WF.map(f=>{const n=f[2]?base.filter(f[2]).length:base.length;return (n||f[0]==="all"||ui.web===f[0])?`<button class="chip ${ui.web===f[0]?"on":""}" data-web="${f[0]}">${f[1]} <b>${n}</b></button>`:"";}).join("");
+}
+function renderCats(){renderWeb();
   const cnt={};list.forEach(b=>cnt[b.cat]=(cnt[b.cat]||0)+1);
   let h=`<button class="chip ${ui.cat==="all"?"on":""}" data-cat="all">🌴 Todos <b>${list.length}</b></button>`;
   const ord=ZONES[ui.zone].order;Object.keys(CATS).filter(k=>cnt[k]).sort((a,b)=>ord.indexOf(a)-ord.indexOf(b)).forEach(k=>{const c=CATS[k];
@@ -1038,7 +1053,7 @@ function card(b){
 }
 function renderList(){
   const L=filtered();
-  $("#list").innerHTML=L.length?L.map(card).join(""):(list.length?`<div class="empty">Nada con este filtro.<br><button class="pill ghost sm" data-clear>Quitar filtros</button></div>`:`<div class="empty">Escribe un pueblo o ciudad arriba y pulsa <b>Escanear</b>.</div>`);
+  $("#list").innerHTML=L.length?L.map(card).join(""):(list.length?`<div class="empty">${ui.q?`No hay ningún «${esc(ui.q)}» en tu lista.`:"Nada con este filtro."}<br>${ui.q?`<button class="pill coral sm" data-findq>Buscar «${esc(ui.q)}» en el mapa</button> `:""}<button class="pill ghost sm" data-clear>Quitar filtros</button></div>`:`<div class="empty">Escribe un pueblo o ciudad arriba y pulsa <b>Escanear</b>.</div>`);
   renderMap(L);
 }
 function renderWhere(){$("#where").innerHTML=city?`📍 <b>${esc(city)}</b> · ${list.length} negocios`:"";}
@@ -1310,6 +1325,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelect
 
 $("#zones").addEventListener("click",e=>{const z=e.target.closest("[data-zone]");if(!z)return;ui.zone=z.dataset.zone;if(city&&!isDemo){store.zones[city]=ui.zone;save();}ui.cat="all";ui.open=null;renderAll();});
 $("#plan").addEventListener("click",e=>{const b=e.target.closest("[data-plan]");if(!b)return;ui.cat=ui.cat===b.dataset.plan?"all":b.dataset.plan;ui.open=null;ui.sort="score";$("#sort").value="score";renderZone();renderCats();renderList();$("#list").scrollIntoView({behavior:"smooth",block:"start"});});
+$("#wfil").addEventListener("click",e=>{const c=e.target.closest("[data-web]");if(!c)return;ui.web=c.dataset.web;ui.open=null;renderWeb();renderList();});
 $("#cats").addEventListener("click",e=>{const c=e.target.closest("[data-cat]");if(!c)return;ui.cat=c.dataset.cat;ui.open=null;renderZone();renderCats();renderList();});
 $("#tabs").addEventListener("click",e=>{const c=e.target.closest("[data-st]");if(!c)return;ui.st=c.dataset.st;ui.open=null;renderCats();renderList();});
 $("#sort").addEventListener("change",e=>{ui.sort=e.target.value;renderList();});
@@ -1318,11 +1334,12 @@ $("#q").addEventListener("input",e=>{ui.q=e.target.value.trim();renderList();});
 $("#btnExport").addEventListener("click",doExport);
 
 $("#list").addEventListener("click",async e=>{
-  if(e.target.closest("[data-clear]")){ui.cat="all";ui.st="all";ui.phone=false;ui.q="";$("#q").value="";$("#tPhone").classList.remove("on");renderCats();renderList();return;}
+  if(e.target.closest("[data-findq]")){setMode("biz");$("#bizInput").value=ui.q+" "+String(city||"").replace(/\s*\(ejemplo\)/,"");window.scrollTo({top:0,behavior:"smooth"});findBiz($("#bizInput").value.trim());return;}
+  if(e.target.closest("[data-clear]")){ui.cat="all";ui.st="all";ui.phone=false;ui.web="all";ui.q="";$("#q").value="";$("#tPhone").classList.remove("on");renderCats();renderList();return;}
   const el=e.target.closest(".biz");if(!el)return;const b=byId(el.dataset.id);if(!b)return;
   if(e.target.closest("[data-toggle]")){ui.open=ui.open===b.id?null:b.id;renderList();if(ui.open){const n=document.getElementById("c_"+b.id);n&&n.scrollIntoView({block:"nearest",behavior:"smooth"});}return;}
   const st=e.target.closest(".seg.pipe [data-st]");if(st){b.st=st.dataset.st;persist();renderKPIs();renderCats();renderList();return;}
-  const w=e.target.closest("[data-ws]");if(w){b.ws=w.dataset.ws;b.off=[];persist();renderKPIs();renderList();return;}
+  const w=e.target.closest("[data-ws]");if(w){b.ws=w.dataset.ws;b.off=[];persist();renderKPIs();renderWeb();renderList();return;}
   const s=e.target.closest("[data-svc]");if(s){const id=s.dataset.svc;b.off=b.off.includes(id)?b.off.filter(x=>x!==id):b.off.concat(id);persist();renderKPIs();renderList();return;}
   if(e.target.closest("[data-demo]")){openDemo(b);return;}
   if(e.target.closest("[data-pitch]")){try{await navigator.clipboard.writeText(pitch(b));toast("Mensaje copiado ✍️");}catch(err){toast("No se pudo copiar");}}
