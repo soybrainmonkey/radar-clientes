@@ -253,6 +253,38 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
 .frame{margin-top:6px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;height:min(58vh,520px)}
 .frame iframe{width:100%;height:100%;border:0;display:block}
 .demo-sheet{max-height:94vh}
+.auurl{display:flex;align-items:center;gap:9px;margin-top:8px;height:44px;border-radius:13px;border:1px solid var(--line);background:var(--s1);padding:0 13px}
+.auurl input{flex:1;border:0;outline:0;background:none;font-size:15px;min-width:0}
+.auhead{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;margin:4px 0 6px}
+.auhead h4{margin:0;font-size:17px;font-weight:700}
+.ring{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(var(--c) calc(var(--v)*1%),var(--s2) 0)}
+.ring:before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--ink-2)}
+.ring b{position:relative;font:400 28px Anton}
+.aulbl{font-size:12.5px;font-weight:700;margin-top:4px}
+.auweb{display:grid;grid-template-columns:86px 1fr;gap:12px;align-items:center}
+.auweb img{width:86px;border-radius:10px;border:1px solid var(--line)}
+.aubar{display:grid;grid-template-columns:96px 1fr 26px;gap:8px;align-items:center;font-size:12px;color:var(--paper-dim);margin:5px 0}
+.aubar i{height:6px;border-radius:6px;background:var(--s2);overflow:hidden}.aubar i b{display:block;height:100%;border-radius:6px}
+.aubar em{font-style:normal;font-weight:700;color:var(--paper);text-align:right}
+.aufacts{list-style:none;padding:0;margin:10px 0;font-size:13px;display:grid;gap:4px}
+.aufacts .y{color:var(--lime)}.aufacts .n{color:var(--coral)}
+.aulink{font-size:12.5px;color:var(--paper-dim)}
+.aubad{color:var(--coral);font-weight:600;font-size:13.5px;margin-bottom:8px}
+.auload{color:var(--lime);font-size:13px;animation:pulse 1.1s ease-in-out infinite}
+.aurow{display:flex;gap:6px}.aurow input{flex:1;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--s1);padding:0 10px;font-size:14px;min-width:0;outline:0}
+.auqs{margin-top:10px;border:1px solid var(--line-2);border-radius:12px;overflow:hidden}
+.auq{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border-bottom:1px solid var(--line-2);font-size:13px}
+.auq:last-child{border-bottom:0}
+.ausn{display:flex;gap:4px;flex-shrink:0}
+.ausn button{width:34px;height:30px;border-radius:8px;border:1px solid var(--line);font-size:12px;font-weight:700;color:var(--paper-dim)}
+.ausn button.on.s{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.ausn button.on.n{background:var(--coral);color:var(--ink);border-color:var(--coral)}
+.ausn button.on.x{background:var(--s2);color:var(--paper)}
+.aufix{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.aufix li{border-left:3px solid var(--muted);background:var(--s1);border-radius:10px;padding:9px 11px;font-size:13px}
+.aufix li.p3{border-color:var(--coral)}.aufix li.p2{border-color:var(--tan)}
+.aufix b{display:block;font-size:13.5px}.aufix span{display:block;color:var(--paper-dim)}
+.aufix em{display:block;font-style:normal;color:var(--lime);font-weight:600;margin-top:3px;font-size:12.5px}
 .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));z-index:2100;transform:translate(-50%,16px);opacity:0;background:var(--lime);color:var(--ink);font-weight:700;font-size:13.5px;padding:11px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:90vw;text-align:center;transition:opacity 250ms ease,transform 400ms var(--ease-out);pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
@@ -272,12 +304,14 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
     <div class="kicker"><i></i>Radar de clientes 🐒</div>
     <h1>Caza clientes<span class="script">en tu ciudad</span></h1>
     <p class="lede">Escanea los negocios de cualquier pueblo o ciudad. Mira <b>quién no tiene web o la tiene rota</b>, qué le puedes ofrecer con IA y <b>cuánto te pagaría</b>.</p>
-    <div class="mode" id="mode" role="tablist"><button type="button" class="on" data-mode="city" role="tab" aria-selected="true">📍 Por ciudad</button><button type="button" data-mode="biz" role="tab" aria-selected="false">🏪 Por nombre de negocio</button></div>
+    <div class="mode" id="mode" role="tablist"><button type="button" class="on" data-mode="city" role="tab" aria-selected="true">📍 Por ciudad</button><button type="button" data-mode="biz" role="tab" aria-selected="false">🏪 Por nombre</button><button type="button" data-mode="audit" role="tab" aria-selected="false">🔍 Analizar empresa</button></div>
     <form class="search" id="searchForm" autocomplete="off">
       <label id="cityLbl">📍<input id="cityInput" maxlength="80" placeholder="Pueblo o ciudad" enterkeyhint="search" aria-label="Ciudad"></label>
+      <label id="auditLbl" hidden>🔍<input id="auditInput" maxlength="100" placeholder="Nombre de la empresa y pueblo" enterkeyhint="search" aria-label="Empresa a analizar"></label>
       <label id="bizLbl" hidden>🏪<input id="bizInput" maxlength="100" placeholder="Nombre del negocio y pueblo" enterkeyhint="search" aria-label="Nombre del negocio"></label>
       <button class="pill coral" id="scanBtn" type="submit">Escanear</button>
     </form>
+    <label class="auurl" id="auditExtra" hidden>🌐<input id="auditUrl" maxlength="200" inputmode="url" placeholder="Su web, si la sabes (opcional)" aria-label="Web de la empresa"></label>
     <div class="saved" id="saved"></div>
   </header>
 
@@ -378,6 +412,13 @@ footer .sig{display:block;font:400 34px "Alex Brush",cursive;color:var(--lime);m
   <p id="findFor"></p>
   <div class="found" id="found"></div>
   <div class="acts"><button class="pill ghost full" id="findManual">＋ No está: añadirlo a mano</button><a class="pill ghost full" id="findGoogle" target="_blank" rel="noopener noreferrer">🔎 Buscarlo en Google</a></div>
+</div></div>
+
+<!-- análisis de empresa -->
+<div class="ov" id="ovAudit"><div class="sheet" role="dialog" aria-modal="true" style="max-height:94vh">
+  <button class="x" data-close aria-label="Cerrar">✕</button>
+  <h3>Análisis <em>online</em></h3>
+  <div id="auBody"></div>
 </div></div>
 
 <!-- tarifas -->
@@ -826,6 +867,9 @@ const DEFAULT_SVC={
   completarPartidos:{n:"Bot de WhatsApp para completar partidos",d:"Avisa a jugadores de su nivel cuando falta gente",min:350,max:900,mes:45,tag:"WhatsApp IA"},
   appWod:{n:"App de clases y WOD",d:"Reservan su clase, ven el entreno del día y pagan la cuota",min:1200,max:3000,mes:60,tag:"App"},
   captacionProbar:{n:"Embudo de clase de prueba",d:"Landing + WhatsApp que convierte curiosos en socios",min:500,max:1200,mes:40,tag:"Captación"},
+  seoLocal:{n:"SEO local (salir en Google de la zona)",d:"Título, descripción y textos para que Google le encuentre",min:250,max:600,mes:0,tag:"SEO"},
+  fichaGoogle:{n:"Ficha de Google optimizada",d:"Fotos, horario, servicios y publicaciones en Google Maps",min:150,max:300,mes:0,tag:"Google"},
+  gestionRedes:{n:"Gestión de redes sociales",d:"Publicaciones y reels cada semana",min:0,max:0,mes:300,tag:"Redes"},
   contenido:{n:"Pack de reels para redes",d:"Vídeos editados para Instagram y TikTok",min:250,max:600,mes:0,tag:"Reels"}
 };
 const CATS={
@@ -846,6 +890,7 @@ const CATS={
   otros:{n:"Otros",i:"📍",t:"LOW",s:["agenteWA","campanas"]}
 };
 const WS={none:{l:"Sin web",c:"",base:45},broken:{l:"Su web no carga",c:"",base:45},bad:{l:"Web anticuada",c:"mid",base:30},unchecked:{l:"Tiene web · revisar",c:"mid",base:15},ok:{l:"Web correcta",c:"ok",base:5}};
+const AUDIT_KEYS=["google","nota","responde","ig","fb","wa","online"];
 const ST={new:"Por contactar",contacted:"Contactado",interested:"Interesado",client:"Cliente",lost:"Descartado"};
 const TICK={HIGH:20,MEDIUM:12,LOW:6};
 const ZONES={
@@ -907,7 +952,9 @@ function mkBiz(o){
   const web=clip(o.web,200).trim();
   return{id:clip(o.id,60)||("m"+Math.random().toString(36).slice(2,9)),name:clip(o.name,100),cat:CATS[o.cat]?o.cat:"otros",
     phone:clip(o.phone,30).trim(),web,lat:isFinite(o.lat)&&o.lat!==null&&o.lat!==""?+o.lat:null,lon:isFinite(o.lon)&&o.lon!==null&&o.lon!==""?+o.lon:null,
-    addr:clip(o.addr,140),hours:clip(o.hours,80),ws:WS[o.ws]?o.ws:(web?"unchecked":"none"),off:Array.isArray(o.off)?o.off:[],st:ST[o.st]?o.st:"new",note:clip(o.note,500)};
+    addr:clip(o.addr,140),hours:clip(o.hours,80),ws:WS[o.ws]?o.ws:(web?"unchecked":"none"),off:Array.isArray(o.off)?o.off:[],st:ST[o.st]?o.st:"new",note:clip(o.note,500),ig:clip(o.ig,40).replace(/[^\w.]/g,""),
+    audit:(o.audit&&typeof o.audit==="object")?Object.fromEntries(Object.entries(o.audit).filter(([k,v])=>AUDIT_KEYS.includes(k)&&(v===true||v===false))):{},
+    psi:(o.psi&&typeof o.psi==="object")?Object.fromEntries(["perf","seo","acc","bp","lcp","https","viewport","title","meta","fonts","img","date"].map(k=>[k,typeof o.psi[k]==="number"?o.psi[k]:null]).concat([["stack",Array.isArray(o.psi.stack)?o.psi.stack.slice(0,3).map(x=>clip(x,30)):[]],["url",clip(o.psi.url,200)]])):null};
 }
 function centroid(g){
   if(!g)return[null,null];
@@ -1046,6 +1093,7 @@ function card(b){
     <div class="acts">
       ${tel?`<a class="pill lime" href="tel:${esc(tel)}">✆ Llamar</a><a class="pill ghost" href="https://wa.me/${esc(wa)}?text=${encodeURIComponent(pitch(b))}" target="_blank" rel="noopener">WhatsApp</a>`:""}
       <button class="pill coral full" data-demo>🪄 Crear web de muestra</button>
+      <button class="pill ghost full" data-audit>🔍 Analizar su web y redes</button>
       <button class="pill ghost full" data-pitch>Copiar mensaje de presentación</button>
     </div>
     <div class="mono">${tel?"✆ "+esc(b.phone):"Sin teléfono en el mapa · búscalo en Google o Instagram"}</div>`:""}
@@ -1176,8 +1224,9 @@ function persist(){if(isDemo||!city)return;store.cities[city]={list,updated:Date
 let mode="city",lastFind=0,findRes=[],findQ="";
 function setMode(m){
   mode=m;document.querySelectorAll("#mode button").forEach(b=>{const on=b.dataset.mode===m;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
-  $("#cityLbl").hidden=m!=="city";$("#bizLbl").hidden=m!=="biz";$("#scanBtn").textContent=m==="city"?"Escanear":"Buscar";
-  (m==="city"?$("#cityInput"):$("#bizInput")).focus();
+  $("#cityLbl").hidden=m!=="city";$("#bizLbl").hidden=m!=="biz";$("#auditLbl").hidden=m!=="audit";$("#auditExtra").hidden=m!=="audit";
+  $("#scanBtn").textContent=m==="city"?"Escanear":m==="biz"?"Buscar":"Analizar";
+  (m==="city"?$("#cityInput"):m==="biz"?$("#bizInput"):$("#auditInput")).focus();
 }
 function nomToBiz(r){
   const x=r.extratags||{},a=r.address||{};const t={name:r.name||"",sport:x.sport||""};t[r.class||r.category]=r.type;
@@ -1188,7 +1237,7 @@ function nomToBiz(r){
 const townOf=r=>{const a=r.address||{};return a.city||a.town||a.village||a.municipality||"";};
 async function findBiz(q){
   const wait=3000-(Date.now()-lastFind);if(wait>0){toast("Espera un segundo…");return;}
-  lastFind=Date.now();findQ=q;const btn=$("#scanBtn");btn.disabled=true;btn.textContent="Buscando…";
+  lastFind=Date.now();findQ=q;window.__auditPick=false;const btn=$("#scanBtn");btn.disabled=true;btn.textContent="Buscando…";
   try{
     const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=8&countrycodes=es&addressdetails=1&extratags=1&namedetails=1&accept-language=es&q="+encodeURIComponent(q),{signal:tmo(15000)});
     if(!r.ok)throw new Error("http");
@@ -1217,8 +1266,166 @@ function addFound(b,town){
   setTimeout(()=>{const n=document.getElementById("c_"+it.id);if(n){n.scrollIntoView({behavior:"smooth",block:"center"});n.classList.add("flash");setTimeout(()=>n.classList.remove("flash"),1400);}},80);
 }
 $("#mode").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b)setMode(b.dataset.mode);});
-$("#found").addEventListener("click",e=>{const b=e.target.closest("[data-found]");if(!b)return;const r=findRes[+b.dataset.found];if(!r)return;hide("#ovFind");addFound(nomToBiz(r),townOf(r));});
+$("#found").addEventListener("click",e=>{const b=e.target.closest("[data-found]");if(!b)return;const r=findRes[+b.dataset.found];if(!r)return;hide("#ovFind");
+  if(window.__auditPick){window.__auditPick=false;const nb=nomToBiz(r);nb._town=townOf(r);const u=cleanUrl($("#auditUrl").value);if(u){nb.web=u;nb.ws="unchecked";}openAudit(list.find(x=>x.id===nb.id)||nb);return;}
+  addFound(nomToBiz(r),townOf(r));});
 $("#findManual").addEventListener("click",()=>{hide("#ovFind");$("#btnAdd").click();const f=$("#addForm");f.elements.name.value=findQ.slice(0,80);});
+
+
+/* ===== ANÁLISIS DE EMPRESA (web + Google + redes) ===== */
+const AUDIT_Q=[
+  ["google","Tiene ficha en Google Maps"],
+  ["nota","Su nota en Google es de 4,3 o más"],
+  ["responde","Responde a las reseñas"],
+  ["ig","Tiene Instagram activo (publica cada semana)"],
+  ["fb","Tiene Facebook o TikTok activo"],
+  ["wa","Atiende por WhatsApp Business"],
+  ["online","Se puede reservar, pedir cita o comprar online"]
+];
+const PSI_URL="https://www.googleapis.com/pagespeedonline/v5/runPagespeed";
+let lastPsi=0,auditBiz=null,auditPsi=null,auditBusy=false,sampleFn=null;
+if(window.claude&&window.claude.use)window.claude.use("sample").then(s=>{sampleFn=s;const b=document.getElementById("auAI");if(b&&s)b.hidden=false;}).catch(()=>{});
+function cleanUrl(u){
+  u=String(u||"").trim().slice(0,200);if(!u)return"";
+  if(!/^https?:\/\//i.test(u))u="https://"+u;
+  try{const x=new URL(u);if(!/^https?:$/.test(x.protocol)||!/\./.test(x.hostname)||/[<>"\s]/.test(u))return"";return x.href;}catch(e){return"";}
+}
+async function runPsi(url){
+  const wait=20000-(Date.now()-lastPsi);
+  if(wait>0)throw new Error("espera:"+Math.ceil(wait/1000));
+  lastPsi=Date.now();
+  const q=new URLSearchParams({url,strategy:"mobile",locale:"es"});
+  ["performance","seo","accessibility","best-practices"].forEach(c=>q.append("category",c));
+  const r=await fetch(PSI_URL+"?"+q.toString(),{signal:tmo(90000)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok||j.error){const m=(j.error&&j.error.message)||"";throw new Error(/FAILED_DOCUMENT_REQUEST|ERRORED_DOCUMENT_REQUEST|DNS|NO_FCP|unable to|unreachable/i.test(m)?"nocarga":(r.status===429?"cupo":"psi"));}
+  const L=j.lighthouseResult||{},A=L.audits||{},C=L.categories||{};
+  const sc=k=>C[k]&&C[k].score!=null?Math.round(C[k].score*100):null;
+  const au=k=>A[k]&&A[k].score!=null?A[k].score:null;
+  const lcp=A["largest-contentful-paint"]&&A["largest-contentful-paint"].numericValue;
+  const shot=A["final-screenshot"]&&A["final-screenshot"].details&&A["final-screenshot"].details.data;
+  return{perf:sc("performance"),seo:sc("seo"),acc:sc("accessibility"),bp:sc("best-practices"),
+    lcp:lcp?Math.round(lcp/100)/10:null,https:au("is-on-https"),viewport:au("viewport"),title:au("document-title"),meta:au("meta-description"),
+    fonts:au("font-size"),img:au("uses-optimized-images"),stack:(L.stackPacks||[]).map(s=>s.title).slice(0,3),
+    url:L.finalDisplayedUrl||L.finalUrl||url,shot:(typeof shot==="string"&&shot.startsWith("data:image/"))?shot:null,date:Date.now()};
+}
+function auditFindings(b,p){
+  const F=[],A=b.audit||{},add=(pri,title,why,svc)=>F.push({pri,title,why,svc});
+  if(!b.web||b.ws==="none")add(3,"No tiene página web","Quien le busca en Google no encuentra nada suyo y acaba en la competencia.","webNueva");
+  else if(p&&p.fail==="nocarga"||b.ws==="broken")add(3,"Su web no carga","Los clientes que entran ven un error: es peor que no tener web.","webRehacer");
+  else if(p&&!p.fail){
+    if(p.viewport===0)add(3,"No se ve bien en el móvil","La mayoría le busca desde el móvil y la web no se adapta.","webRehacer");
+    if(p.perf!=null&&(p.perf<50||(p.lcp&&p.lcp>4)))add(3,`Tarda ${p.lcp?String(p.lcp).replace(".",","):"mucho"} s en cargar en el móvil`,"Más de la mitad de la gente se va si una web tarda más de 3 segundos.","webRehacer");
+    if(p.https===0)add(2,"No tiene candado de seguridad (https)","El navegador avisa de «sitio no seguro» y da desconfianza.","webRehacer");
+    if((p.seo!=null&&p.seo<80)||p.title===0||p.meta===0)add(2,"Google no entiende bien su web","Le falta título o descripción para salir en las búsquedas de la zona.","seoLocal");
+    if(p.acc!=null&&p.acc<70)add(1,"Letras pequeñas o poco contraste","Cuesta leerla, sobre todo a la gente mayor.","webRehacer");
+    if(p.img===0)add(1,"Fotos muy pesadas","Hacen la web lenta y gastan datos del móvil.","webRehacer");
+  }
+  if(A.google===false)add(3,"No tiene ficha en Google Maps","Es lo primero que sale cuando alguien busca «cerca de mí».","fichaGoogle");
+  if(A.nota===false)add(2,"Nota de Google mejorable","Por debajo de 4,3 se pierden muchos clientes nuevos.","resenas");
+  if(A.responde===false)add(1,"No responde a las reseñas","Responder da confianza y sube la nota.","resenas");
+  if(A.ig===false)add(2,"Instagram parado o inexistente","Sin contenido reciente parece cerrado o descuidado.","contenido");
+  if(A.ig===false||A.fb===false)add(1,"Redes sin gestionar","Publicar con constancia trae clientes que aún no le conocen.","gestionRedes");
+  if(A.wa===false)add(2,"No atiende por WhatsApp","Es como la gente prefiere preguntar, y fuera de horario se pierden mensajes.","agenteWA");
+  if(A.online===false){const s=CATS[b.cat].s.find(x=>!["campanas","contenido","agenteWA","resenas"].includes(x));if(s)add(3,"No se puede reservar ni comprar online","Cada reserva depende de que alguien coja el teléfono.",s);}
+  return F.sort((a,c)=>c.pri-a.pri);
+}
+function auditScore(b,p){
+  let s=0,max=0;const A=b.audit||{};
+  max+=40;if(b.web&&b.ws!=="none"&&b.ws!=="broken"){if(p&&!p.fail){s+=Math.round(((p.perf||0)*.35+(p.seo||0)*.35+(p.acc||0)*.15+(p.bp||0)*.15)*.4);}else if(!(p&&p.fail==="nocarga"))s+=20;}
+  AUDIT_Q.forEach(([k])=>{max+=60/AUDIT_Q.length;if(A[k]===true)s+=60/AUDIT_Q.length;else if(A[k]==null)s+=30/AUDIT_Q.length;});
+  return Math.round(s*100/max);
+}
+function scoreLbl(n){return n>=75?["Bien","var(--lime)"]:n>=50?["Mejorable","var(--tan)"]:["Muy mejorable","var(--coral)"];}
+function renderAudit(){
+  const b=auditBiz,p=auditPsi||b.psi||null;if(!b)return;
+  const sc=auditScore(b,p),[lbl,col]=scoreLbl(sc),F=auditFindings(b,p);
+  const ids=[...new Set(F.map(f=>f.svc).filter(Boolean))];
+  let min=0,max=0,mes=0;ids.forEach(i=>{const s=SVC[i];if(s){min+=s.min;max+=s.max;mes+=s.mes;}});
+  const gq=encodeURIComponent(b.name+" "+String(city||"").replace(/\s*\(ejemplo\)/,""));
+  const nm=encodeURIComponent(b.name);
+  const web=cleanUrl(b.web);
+  let webH="";
+  if(!web)webH=`<div class="aubad">✗ No tiene web registrada</div><div class="aurow"><input id="auUrl" maxlength="200" inputmode="url" placeholder="¿La tiene? Pega aquí su web"><button class="pill ghost sm" id="auSetUrl">Analizar</button></div>`;
+  else if(auditBusy)webH=`<div class="auload">Analizando ${esc(web.replace(/^https?:\/\//,"").replace(/\/$/,""))}… (tarda unos 20 segundos)</div>`;
+  else if(p&&p.fail)webH=`<div class="aubad">${p.fail==="nocarga"?"✗ Su web no carga: Google no ha podido abrirla":p.fail==="local"?"El análisis de la web funciona desde tu web en GitHub, no dentro de Claude.":p.fail==="cupo"?"Google ha limitado los análisis por hoy. Prueba en un rato.":p.fail.startsWith("espera")?"Espera unos segundos entre análisis.":"No se ha podido analizar ahora. Prueba otra vez."}</div><button class="pill ghost sm" id="auRun">Reintentar</button>`;
+  else if(p){
+    const bar=(n,t)=>n==null?"":`<div class="aubar"><span>${t}</span><i><b style="width:${n}%;background:${scoreLbl(n)[1]}"></b></i><em>${n}</em></div>`;
+    const ok=(v,yes,no)=>v==null?"":`<li class="${v?"y":"n"}">${v?"✓ "+yes:"✗ "+no}</li>`;
+    webH=`<div class="auweb">${p.shot?`<img src="${p.shot}" alt="Su web en el móvil">`:""}<div>${bar(p.perf,"Velocidad")}${bar(p.seo,"Google (SEO)")}${bar(p.acc,"Fácil de leer")}${bar(p.bp,"Buenas prácticas")}</div></div>
+    <ul class="aufacts">${p.lcp?`<li class="${p.lcp<=2.5?"y":"n"}">${p.lcp<=2.5?"✓":"✗"} Carga en ${String(p.lcp).replace(".",",")} s en el móvil</li>`:""}${ok(p.viewport,"Se adapta al móvil","No se adapta al móvil")}${ok(p.https,"Tiene candado https","Sin candado https")}${ok(p.title&&p.meta,"Título y descripción para Google","Le falta título o descripción para Google")}${p.stack&&p.stack.length?`<li>🧱 Hecha con ${esc(p.stack.join(", "))}</li>`:""}</ul>
+    <a class="aulink" href="${esc(web)}" target="_blank" rel="noopener noreferrer">Abrir su web ↗</a> <button class="pill ghost sm" id="auRun">Volver a analizar</button>`;
+  }else webH=`<button class="pill coral sm" id="auRun">Analizar su web</button>`;
+  const A=b.audit||{};
+  const qs=AUDIT_Q.map(([k,t])=>`<div class="auq"><span>${t}</span><div class="ausn">${[["s","Sí",true],["n","No",false],["x","?",null]].map(([c,l,v])=>`<button data-aq="${k}" data-v="${c}" class="${A[k]===v||(v===null&&A[k]==null)?"on "+c:""}">${l}</button>`).join("")}</div></div>`).join("");
+  $("#auBody").innerHTML=`
+  <div class="auhead"><div class="ring" style="--v:${sc};--c:${col}"><b>${sc}</b></div><div><h4>${esc(b.name)}</h4><div class="bm">${CATS[b.cat].i} ${esc(CATS[b.cat].n)}${city&&!isDemo?" · "+esc(city):""}</div><div class="aulbl" style="color:${col}">Presencia online: ${lbl}</div></div></div>
+  <div class="lbl">🌐 Su web</div>${webH}
+  <div class="lbl">📍 Google y redes · ábrelas y marca lo que ves</div>
+  <div class="links"><a href="https://www.google.com/maps/search/?api=1&query=${gq}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a><a href="https://www.google.com/search?q=${gq}" target="_blank" rel="noopener noreferrer">🔎 Google</a><a href="${b.ig?esc("https://www.instagram.com/"+b.ig.replace(/^@/,"")):"https://www.instagram.com/explore/search/keyword/?q="+nm}" target="_blank" rel="noopener noreferrer">📸 Instagram</a><a href="https://www.facebook.com/search/top?q=${nm}" target="_blank" rel="noopener noreferrer">👍 Facebook</a><a href="https://www.tiktok.com/search?q=${nm}" target="_blank" rel="noopener noreferrer">🎵 TikTok</a></div>
+  <div class="auqs">${qs}</div>
+  <div class="lbl">🛠️ En qué le puedes ayudar</div>
+  ${F.length?`<ol class="aufix">${(()=>{const seen=new Set();return F.map(f=>{const dup=seen.has(f.svc);seen.add(f.svc);return `<li class="p${f.pri}"><b>${esc(f.title)}</b><span>${esc(f.why)}</span>${f.svc&&SVC[f.svc]?(dup?`<em>→ Incluido en ${esc(SVC[f.svc].n.toLowerCase())}</em>`:`<em>→ ${esc(SVC[f.svc].n)} · ${svcPrice(SVC[f.svc]).replace(/<[^>]+>/g," ")}</em>`):""}</li>`;}).join("");})()}</ol>
+  <div class="tot"><span>Si te contrata todo</span><b>${eur(min)} – ${eur(max)}${mes?" · + "+mes+" €/mes":""}</b></div>`:`<div class="mono" style="text-align:left">Marca lo que veas en Google y redes (y analiza su web) para ver las mejoras.</div>`}
+  <div id="auAIout"></div>
+  <div class="acts">
+    <button class="pill lime full" id="auCopy">📋 Copiar informe para el cliente</button>
+    <button class="pill ghost" id="auAI" ${sampleFn?"":"hidden"}>✨ Redactarlo con IA</button>
+    <button class="pill ghost" id="auDemo">🪄 Web de muestra</button>
+    ${list.some(x=>x.id===b.id)?"":`<button class="pill coral full" id="auAdd">＋ Añadir a mi radar</button>`}
+  </div>
+  <p class="mono" style="margin-top:10px">La web la analiza Google PageSpeed. Las redes no se pueden leer desde otra web: revísalas con los botones y marca lo que veas.</p>`;
+}
+function auditText(b){
+  const p=auditPsi||b.psi,F=auditFindings(b,p),sc=auditScore(b,p);
+  const lines=[`Análisis de presencia online · ${b.name}`,`Puntuación: ${sc}/100 (${scoreLbl(sc)[0].toLowerCase()})`,""];
+  if(p&&!p.fail)lines.push(`Web: velocidad ${p.perf}/100 · Google ${p.seo}/100 · lectura ${p.acc}/100${p.lcp?` · carga en ${String(p.lcp).replace(".",",")} s en el móvil`:""}`,"");
+  if(F.length){lines.push("Lo que se puede mejorar:");F.forEach((f,i)=>lines.push(`${i+1}. ${f.title}: ${f.why}`));lines.push("");}
+  lines.push("Puedo ayudaros con todo esto. ¿Os lo enseño en 10 minutos? · SoyBrainMonkey");
+  return lines.join("\n");
+}
+async function analyzeWeb(){
+  const b=auditBiz,web=cleanUrl(b.web);if(!web||auditBusy)return;
+  auditBusy=true;renderAudit();
+  try{auditPsi=await runPsi(web);const keep=Object.assign({},auditPsi);delete keep.shot;b.psi=keep;
+    if(b.ws==="none"||b.ws==="broken"||b.ws==="unchecked")b.ws=(auditPsi.perf!=null&&auditPsi.perf<50)||auditPsi.viewport===0?"bad":"ok";}
+  catch(e){const m=String(e.message||"");auditPsi={fail:m==="nocarga"?"nocarga":m==="cupo"?"cupo":m.startsWith("espera")?m:(window.claude?"local":"psi")};
+    if(auditPsi.fail==="nocarga")b.ws="broken";}
+  auditBusy=false;if(list.includes(b))persist();renderAudit();renderKPIs();renderWeb();renderList();
+}
+function openAudit(b){auditBiz=b;auditPsi=null;b.audit=b.audit||{};show("#ovAudit");renderAudit();if(cleanUrl(b.web)&&!b.psi)analyzeWeb();}
+$("#auBody").addEventListener("click",async e=>{
+  const b=auditBiz;if(!b)return;
+  const q=e.target.closest("[data-aq]");
+  if(q){b.audit[q.dataset.aq]=q.dataset.v==="s"?true:q.dataset.v==="n"?false:null;if(list.includes(b))persist();renderAudit();return;}
+  if(e.target.closest("#auRun")){analyzeWeb();return;}
+  if(e.target.closest("#auSetUrl")){const u=cleanUrl($("#auUrl").value);if(!u){toast("Esa dirección no es válida");return;}b.web=u;b.ws="unchecked";analyzeWeb();return;}
+  if(e.target.closest("#auCopy")){try{await navigator.clipboard.writeText(auditText(b));toast("Informe copiado 📋");}catch(err){toast("No se pudo copiar");}return;}
+  if(e.target.closest("#auDemo")){hide("#ovAudit");openDemo(b);return;}
+  if(e.target.closest("#auAdd")){hide("#ovAudit");addFound(b,b._town||"");return;}
+  if(e.target.closest("#auAI")&&sampleFn){
+    const out=$("#auAIout");out.innerHTML='<div class="auload">Redactando…</div>';
+    try{const r=await sampleFn("Eres una consultora de marketing para negocios locales en España. Escribe en español, en tono cercano y directo, un mensaje de WhatsApp (máximo 120 palabras) para el negocio, explicando 3 mejoras concretas de su presencia online y ofreciendo una llamada de 10 minutos. No inventes datos que no estén aquí. No uses markdown.\n\nDatos:\n"+auditText(b),{modelTier:"quick"});
+      out.innerHTML=`<div class="lbl">✨ Propuesta redactada</div><textarea id="auAItxt" maxlength="2000">${esc(r.text||"")}</textarea><button class="pill ghost sm" id="auAIcopy">Copiar</button>`;}
+    catch(err){out.innerHTML=`<div class="aubad">${err&&err.code==="rate_limited"?"Demasiadas peticiones, prueba en un rato.":"No se ha podido redactar ahora."}</div>`;}
+    return;}
+  if(e.target.closest("#auAIcopy")){try{await navigator.clipboard.writeText($("#auAItxt").value);toast("Copiado");}catch(err){toast("No se pudo copiar");}}
+});
+async function auditSearch(q){
+  const btn=$("#scanBtn");btn.disabled=true;btn.textContent="Buscando…";
+  const url=cleanUrl($("#auditUrl").value);
+  let res=[];
+  try{const r=await fetch("https://nominatim.openstreetmap.org/search?format=jsonv2&limit=6&countrycodes=es&addressdetails=1&extratags=1&namedetails=1&accept-language=es&q="+encodeURIComponent(q),{signal:tmo(15000)});
+    if(r.ok)res=(await r.json()).filter(x=>x.name&&!["boundary","place","highway","landuse","natural","waterway","railway"].includes(x.category||x.class));}catch(e){}
+  btn.disabled=false;btn.textContent="Analizar";
+  const fromName=()=>{const b=mkBiz({name:q.split(/,| en /)[0].trim().slice(0,80),cat:classifyText(q),web:url});return b;};
+  if(res.length===1||(res.length&&url)){const b=nomToBiz(res[0]);b._town=townOf(res[0]);if(url){b.web=url;b.ws="unchecked";}const ig=(res[0].extratags||{})["contact:instagram"];if(ig)b.ig=String(ig).replace(/^.*instagram\.com\//,"").replace(/\/.*$/,"").slice(0,40);openAudit(list.find(x=>x.id===b.id)||b);return;}
+  if(res.length>1){findRes=res;findQ=q;window.__auditPick=true;
+    $("#findFor").textContent="¿Cuál quieres analizar?";
+    $("#found").innerHTML=res.map((x,i)=>{const b=nomToBiz(x);return `<button data-found="${i}"><span class="fi">${CATS[b.cat].i}</span><span><b>${esc(b.name)}</b><small>${esc(CATS[b.cat].n)} · ${esc([b.addr,townOf(x)].filter(Boolean).join(", ")||"sin dirección")}</small></span><span class="add">Analizar →</span></button>`;}).join("");
+    $("#findGoogle").href="https://www.google.com/search?q="+encodeURIComponent(q);show("#ovFind");return;}
+  openAudit(fromName());
+}
 
 /* ===== importar archivo ===== */
 let pendingCity=null;
@@ -1310,6 +1517,7 @@ $("#track").innerHTML=`<span>${words}</span><span>${words}</span>`;
 
 /* ===== eventos ===== */
 $("#searchForm").addEventListener("submit",e=>{e.preventDefault();
+  if(mode==="audit"){const q=$("#auditInput").value.replace(/[<>"]/g,"").trim().slice(0,100);if(q.length<2){$("#auditInput").focus();toast("Escribe el nombre de la empresa");return;}$("#auditInput").blur();auditSearch(q);return;}
   if(mode==="biz"){const q=$("#bizInput").value.replace(/[<>"]/g,"").trim().slice(0,100);if(q.length<2){$("#bizInput").focus();toast("Escribe el nombre del negocio");return;}$("#bizInput").blur();findBiz(q);return;}
   const n=$("#cityInput").value.replace(/[<>"]/g,"").trim().slice(0,80);if(n.length<2){$("#cityInput").focus();toast("Escribe un pueblo o ciudad");return;}$("#cityInput").blur();scan(n);});
 $("#saved").addEventListener("click",e=>{const b=e.target.closest("[data-city]");if(!b)return;$("#cityInput").value=b.dataset.city;loadSaved(b.dataset.city);});
@@ -1342,6 +1550,7 @@ $("#list").addEventListener("click",async e=>{
   const w=e.target.closest("[data-ws]");if(w){b.ws=w.dataset.ws;b.off=[];persist();renderKPIs();renderWeb();renderList();return;}
   const s=e.target.closest("[data-svc]");if(s){const id=s.dataset.svc;b.off=b.off.includes(id)?b.off.filter(x=>x!==id):b.off.concat(id);persist();renderKPIs();renderList();return;}
   if(e.target.closest("[data-demo]")){openDemo(b);return;}
+  if(e.target.closest("[data-audit]")){openAudit(b);return;}
   if(e.target.closest("[data-pitch]")){try{await navigator.clipboard.writeText(pitch(b));toast("Mensaje copiado ✍️");}catch(err){toast("No se pudo copiar");}}
 });
 let noteT;
